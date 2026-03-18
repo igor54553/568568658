@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="only light">
+    <meta name="supported-color-schemes" content="light">
+    <meta name="theme-color" content="#2d1b0f">
+    <style>:root,html{color-scheme:only light!important}html,body{forced-color-adjust:none!important;-webkit-forced-color-adjust:none!important}</style>
+    <title>Оплата успішна - Навчальний Центр</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="candy.css">
+    <link rel="stylesheet" href="color-protection.css">
+    <link rel="stylesheet" href="samsung-rules.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        .success-page {
+            min-height: 100vh;
+            background: 
+                radial-gradient(ellipse 160% 100% at 50% -30%, rgba(255, 127, 80, 0.2) 0%, transparent 50%),
+                radial-gradient(ellipse 120% 70% at 90% 110%, rgba(255, 140, 66, 0.1) 0%, transparent 45%),
+                radial-gradient(ellipse 100% 60% at 10% 90%, rgba(255, 127, 80, 0.08) 0%, transparent 40%),
+                radial-gradient(ellipse 60% 40% at 50% 50%, rgba(255, 248, 220, 0.02) 0%, transparent 70%),
+                linear-gradient(180deg, #080604 0%, #0f0b08 15%, #1a120b 35%, #2d1b0f 55%, #1f1510 80%, #0d0a07 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 24px;
+            color: #FFF8DC;
+            color-scheme: light only !important;
+            forced-color-adjust: none !important;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .success-page::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(255, 248, 220, 0.008) 49px, rgba(255, 248, 220, 0.008) 50px),
+                repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(255, 127, 80, 0.01) 49px, rgba(255, 127, 80, 0.01) 50px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .success-container {
+            max-width: 520px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+            background: 
+                linear-gradient(175deg, rgba(42, 30, 22, 0.94) 0%, rgba(32, 22, 14, 0.97) 40%, rgba(26, 18, 12, 0.99) 100%);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border-radius: 32px;
+            padding: 60px 48px;
+            text-align: center;
+            box-shadow: 
+                0 0 0 1px rgba(255, 248, 220, 0.05),
+                0 0 0 1px rgba(255, 127, 80, 0.06) inset,
+                0 40px 100px rgba(0, 0, 0, 0.65),
+                0 0 100px rgba(255, 127, 80, 0.06),
+                0 0 0 1px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 248, 220, 0.04);
+            animation: cardReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        
+        @keyframes cardReveal {
+            0% { opacity: 0; transform: translateY(24px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        .success-container::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+            animation: shimmer 2s ease 0.5s forwards;
+            pointer-events: none;
+            border-radius: inherit;
+        }
+        
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 150%; }
+        }
+        
+        .success-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%; transform: translateX(-50%);
+            width: 140px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #FF7F50, #FF8C42, #FFA07A, #FF8C42, transparent);
+            border-radius: 0 0 6px 6px;
+            opacity: 0.7;
+            box-shadow: 0 2px 12px rgba(255, 127, 80, 0.4);
+        }
+        
+        .success-icon-wrap {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 32px;
+        }
+        
+        .success-icon-wrap::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 160px;
+            height: 160px;
+            background: radial-gradient(circle, rgba(255, 127, 80, 0.25) 0%, rgba(255, 140, 66, 0.1) 40%, transparent 70%);
+            border-radius: 50%;
+            animation: iconGlow 4s ease-in-out infinite;
+        }
+        
+        @keyframes iconGlow {
+            0%, 100% { opacity: 0.7; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+        }
+        
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            position: relative;
+            background: linear-gradient(155deg, #FF7F50 0%, #FF8C42 35%, #FFA07A 70%, #FF8C42 100%);
+            background-size: 200% 200%;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 46px;
+            color: #FFFEF5;
+            box-shadow: 
+                0 0 0 2px rgba(255, 255, 255, 0.2),
+                0 0 0 4px rgba(255, 127, 80, 0.15),
+                0 20px 60px rgba(255, 127, 80, 0.45),
+                0 0 80px rgba(255, 140, 66, 0.2),
+                inset 0 2px 0 rgba(255, 255, 255, 0.4),
+                inset 0 -2px 0 rgba(0, 0, 0, 0.15);
+            animation: successPulse 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;
+        }
+        
+        .success-icon i {
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+        }
+        
+        @keyframes successPulse {
+            0% { transform: scale(0.5); opacity: 0; }
+            60% { transform: scale(1.08); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .success-badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: rgba(255, 200, 160, 0.95);
+            margin-bottom: 24px;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, rgba(255, 127, 80, 0.12) 0%, rgba(255, 140, 66, 0.04) 100%);
+            border: 1px solid rgba(255, 127, 80, 0.25);
+            border-radius: 50px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            animation: fadeIn 0.6s ease 0.35s both;
+        }
+        
+        .success-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 44px;
+            font-weight: 600;
+            margin-bottom: 22px;
+            color: #FFFEF5;
+            letter-spacing: -0.02em;
+            line-height: 1.12;
+            text-shadow: 
+                0 1px 2px rgba(0, 0, 0, 0.4),
+                0 4px 24px rgba(0, 0, 0, 0.35);
+            animation: fadeIn 0.6s ease 0.45s both;
+        }
+        
+        .success-message {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 36px;
+            color: rgba(255, 248, 220, 0.88);
+            font-weight: 400;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeIn 0.6s ease 0.6s both;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .success-divider {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255, 127, 80, 0.6), rgba(255, 140, 66, 0.4), transparent);
+            margin: 0 auto 36px;
+            border-radius: 2px;
+            animation: fadeIn 0.6s ease 0.55s both;
+        }
+        
+        .course-link-container {
+            margin: 0 0 32px;
+            padding: 32px 36px;
+            background: linear-gradient(165deg, rgba(255, 127, 80, 0.08) 0%, rgba(255, 140, 66, 0.03) 50%, rgba(255, 127, 80, 0.05) 100%);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 248, 220, 0.06);
+            box-shadow: 
+                0 0 0 1px rgba(255, 127, 80, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.6s ease 0.65s both;
+        }
+        
+        .course-link-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+        }
+        
+        .course-link-title {
+            font-size: 12px;
+            margin-bottom: 18px;
+            color: rgba(255, 160, 122, 0.9);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .btn-course-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding: 20px 40px;
+            background: linear-gradient(145deg, #FF7F50 0%, #FF8C42 40%, #FFA07A 70%, #FF8C42 100%);
+            background-size: 200% 100%;
+            color: #FFFEF5;
+            text-decoration: none;
+            border-radius: 18px;
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: 1px;
+            transition: all 0.4s cubic-bezier(0.34, 1, 0.64, 1);
+            box-shadow: 
+                0 0 0 1px rgba(255, 255, 255, 0.25),
+                0 16px 40px rgba(255, 127, 80, 0.4),
+                0 0 40px rgba(255, 140, 66, 0.15),
+                inset 0 2px 0 rgba(255, 255, 255, 0.3),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+            border: none;
+        }
+        
+        .btn-course-link:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 
+                0 0 0 1px rgba(255, 255, 255, 0.3),
+                0 24px 56px rgba(255, 127, 80, 0.5),
+                0 0 60px rgba(255, 140, 66, 0.2),
+                inset 0 2px 0 rgba(255, 255, 255, 0.35);
+            background-position: 100% 0;
+        }
+        
+        .btn-course-link i {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+        
+        .btn-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: transparent;
+            color: rgba(255, 160, 122, 0.95);
+            text-decoration: none;
+            border-radius: 14px;
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+            border: 1px solid rgba(255, 127, 80, 0.3);
+            transition: all 0.35s ease;
+            margin-top: 8px;
+            animation: fadeIn 0.6s ease 0.8s both;
+        }
+        
+        .btn-home:hover {
+            background: rgba(255, 127, 80, 0.1);
+            border-color: rgba(255, 127, 80, 0.5);
+            color: #FFA07A;
+        }
+        
+        .success-sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 248, 220, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            animation: sparkleFloat 6s ease-in-out infinite;
+        }
+        .success-sparkle--1 { top: 18%; left: 12%; animation-delay: 0s; }
+        .success-sparkle--2 { top: 25%; right: 15%; animation-delay: 1.2s; }
+        .success-sparkle--3 { bottom: 35%; left: 8%; animation-delay: 2.5s; }
+        .success-sparkle--4 { bottom: 22%; right: 10%; animation-delay: 0.8s; }
+        .success-sparkle--5 { top: 45%; left: 50%; animation-delay: 3.2s; }
+        @keyframes sparkleFloat {
+            0%, 100% { opacity: 0.3; transform: scale(1) translateY(0); }
+            50% { opacity: 0.8; transform: scale(1.2) translateY(-8px); }
+        }
+        
+        @media (max-width: 768px) {
+            .success-page { padding: 28px 16px; }
+            .success-container {
+                padding: 48px 28px;
+                border-radius: 28px;
+            }
+            .success-icon { width: 88px; height: 88px; font-size: 40px; }
+            .success-icon-wrap::before { width: 130px; height: 130px; }
+            .success-title { font-size: 36px; }
+            .success-message { font-size: 15px; margin-bottom: 28px; }
+            .course-link-container { padding: 28px 24px; }
+            .btn-course-link { padding: 18px 32px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="success-page">
+        <div class="success-sparkle success-sparkle--1"></div>
+        <div class="success-sparkle success-sparkle--2"></div>
+        <div class="success-sparkle success-sparkle--3"></div>
+        <div class="success-sparkle success-sparkle--4"></div>
+        <div class="success-sparkle success-sparkle--5"></div>
+        <div class="success-container">
+            <span class="success-badge">Підтверджено</span>
+            <div class="success-icon-wrap">
+                <div class="success-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+            </div>
+            <h1 class="success-title">Оплата успішна</h1>
+            <p class="success-message">
+                Дякуємо за довіру! Ваш доступ до курсу активовано.<br>
+                Посилання надіслано на вашу електронну пошту.
+            </p>
+            <div class="success-divider"></div>
+            <div class="course-link-container">
+                <p class="course-link-title">Ваш курс готовий</p>
+                <a href="#" id="courseLink" class="btn-course-link" target="_blank">
+                    <i class="fas fa-graduation-cap"></i> Почати навчання
+                </a>
+            </div>
+            
+            <a href="index.html" class="btn-home">
+                <i class="fas fa-home"></i> Повернутися на головну
+            </a>
+        </div>
+    </div>
+    
+    <script>
+        // ===== КОНФІГУРАЦІЯ =====
+        // URL Google Apps Script для відправки email
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyXjvHFQsuhcsiPGqjszMhp0lzOKz3qYx-pK_r7aUY_yCJV__MVk9dQ3NYTGAQJbndkXQ/exec';
+        
+        // Посилання на курси
+        const COURSE_LINKS = {
+            starter: 'https://www.instagram.com/',
+            basic: 'https://www.instagram.com/',
+            standard: 'https://www.instagram.com/',
+            premium: 'https://your-course-platform.com/premium-course',
+            vip: 'https://your-course-platform.com/vip-course'
+        };
+        
+        // ===== ОТРИМАННЯ ДАНИХ ПРО ОПЛАТУ =====
+        // Спочатку перевіряємо URL параметри (WayForPay може передати дані через GET)
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderStatus = urlParams.get('orderStatus');
+        const orderReference = urlParams.get('orderReference');
+        const courseTypeFromUrl = urlParams.get('courseType');
+        const buyerEmailFromUrl = urlParams.get('buyerEmail');
+        
+        // Логуємо дані з URL для діагностики
+        console.log('📋 Дані з WayForPay URL:', { 
+            orderStatus, 
+            orderReference, 
+            courseTypeFromUrl, 
+            buyerEmailFromUrl 
+        });
+        
+        // Отримуємо дані про оплату з різних джерел (пріоритет: URL > sessionStorage > localStorage)
+        let paymentData = {};
+        let courseType = '';
+        let buyerEmail = '';
+        
+        // Спробуємо отримати з URL параметрів (найвищий пріоритет)
+        if (courseTypeFromUrl) {
+            courseType = courseTypeFromUrl;
+        }
+        if (buyerEmailFromUrl) {
+            buyerEmail = decodeURIComponent(buyerEmailFromUrl);
+        }
+        
+        // Якщо немає в URL, спробуємо sessionStorage
+        if (!courseType || !buyerEmail) {
+            try {
+                const sessionData = JSON.parse(sessionStorage.getItem('paymentData') || '{}');
+                if (sessionData.courseType && !courseType) courseType = sessionData.courseType;
+                if (sessionData.email && !buyerEmail) buyerEmail = sessionData.email;
+                if (Object.keys(sessionData).length > 0) paymentData = sessionData;
+            } catch (e) {
+                console.warn('⚠️ Помилка читання sessionStorage:', e);
+            }
+        }
+        
+        // Якщо все ще немає, спробуємо localStorage
+        if (!courseType || !buyerEmail) {
+            try {
+                const localData = JSON.parse(localStorage.getItem('paymentData') || '{}');
+                if (localData.courseType && !courseType) courseType = localData.courseType;
+                if (localData.email && !buyerEmail) buyerEmail = localData.email;
+                if (Object.keys(localData).length > 0 && Object.keys(paymentData).length === 0) {
+                    paymentData = localData;
+                }
+            } catch (e) {
+                console.warn('⚠️ Помилка читання localStorage:', e);
+            }
+        }
+        
+        // Якщо все ще немає email, спробуємо окремо збережений buyer_email
+        if (!buyerEmail) {
+            buyerEmail = sessionStorage.getItem('buyer_email') || localStorage.getItem('buyer_email') || '';
+        }
+        
+        // Логуємо отримані дані для діагностики
+        console.log('📋 Дані про оплату:', {
+            orderStatus,
+            orderReference,
+            paymentData,
+            courseType,
+            buyerEmail
+        });
+        
+        // Перевірка наявності даних
+        if (!courseType || !buyerEmail) {
+            console.warn('⚠️ Відсутні дані про оплату в localStorage/sessionStorage/URL');
+        }
+        
+        // Визначаємо посилання на курс
+        let GUIDE_URL = '#';
+        if (courseType && COURSE_LINKS[courseType]) {
+            GUIDE_URL = COURSE_LINKS[courseType];
+        } else if (paymentData.courseLink) {
+            GUIDE_URL = paymentData.courseLink;
+        }
+        
+        // Встановлюємо посилання на кнопку
+        const courseLinkElement = document.getElementById('courseLink');
+        if (courseLinkElement && GUIDE_URL !== '#') {
+            courseLinkElement.href = GUIDE_URL;
+            // Автовідкриття в новій вкладці
+            window.open(GUIDE_URL, "_blank", "noopener");
+        } else if (courseLinkElement && GUIDE_URL === '#') {
+            const container = document.querySelector('.course-link-container');
+            if (container) {
+                container.style.display = 'none';
+            }
+        }
+        
+        // ===== ВІДПРАВКА EMAIL ЧЕРЕЗ GOOGLE APPS SCRIPT =====
+        async function sendEmailAfterPayment() {
+            // Перевіряємо наявність email та типу курсу
+            if (!buyerEmail || !courseType) {
+                console.warn('⚠️ Немає email або типу курсу для відправки листа');
+                return;
+            }
+            
+            // Перевіряємо, чи вже відправляли лист (щоб уникнути дублювання)
+            const emailSentKey = 'email_sent_' + (orderReference || courseType + '_' + buyerEmail);
+            if (localStorage.getItem(emailSentKey)) {
+                console.log('📧 Лист вже було відправлено для цього замовлення');
+                return;
+            }
+            
+            try {
+                // Формуємо дані для відправки
+                const emailData = {
+                    email: buyerEmail,
+                    courseType: courseType,
+                    courseName: paymentData.courseName || (courseType === 'basic' ? 'Базовий курс' : 'Преміум курс'),
+                    courseLink: GUIDE_URL !== '#' ? GUIDE_URL : COURSE_LINKS[courseType] || ''
+                };
+                
+                console.log('📧 Відправка email через Google Apps Script...', emailData);
+                
+                // Відправляємо запит до Google Apps Script
+                const response = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', // no-cors для обходу CORS обмежень
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(emailData)
+                });
+                
+                // Позначаємо, що лист відправлено (навіть якщо не можемо прочитати відповідь через no-cors)
+                localStorage.setItem(emailSentKey, 'true');
+                console.log('✅ Запит на відправку email відправлено');
+                
+            } catch (error) {
+                console.error('❌ Помилка відправки email:', error);
+                // Не показуємо помилку користувачу, щоб не псувати досвід
+            }
+        }
+        
+        // Синхронізація даних з основною вкладкою (якщо success.html відкрито з WayForPay вкладки)
+        if (window.opener && !courseType && !buyerEmail) {
+            try {
+                // Спробуємо отримати дані з основної вкладки
+                const openerData = window.opener.localStorage.getItem('paymentData');
+                const openerEmail = window.opener.localStorage.getItem('buyer_email');
+                
+                if (openerData) {
+                    paymentData = JSON.parse(openerData);
+                    courseType = paymentData.courseType || '';
+                    buyerEmail = paymentData.email || openerEmail || '';
+                    
+                    // Зберігаємо в поточній вкладці
+                    localStorage.setItem('paymentData', openerData);
+                    sessionStorage.setItem('paymentData', openerData);
+                    if (openerEmail) {
+                        localStorage.setItem('buyer_email', openerEmail);
+                        sessionStorage.setItem('buyer_email', openerEmail);
+                    }
+                    
+                    console.log('✅ Дані синхронізовано з основної вкладки');
+                }
+            } catch (e) {
+                console.warn('⚠️ Не вдалося синхронізувати дані з основної вкладки:', e);
+            }
+        }
+        
+        // Відправляємо email одразу після завантаження сторінки
+        if (buyerEmail && courseType) {
+            sendEmailAfterPayment();
+        } else {
+            console.warn('⚠️ Немає даних для відправки email:', { buyerEmail, courseType });
+        }
+        
+        // Очищаємо localStorage та sessionStorage через 10 секунд (після відправки email)
+        setTimeout(() => {
+            localStorage.removeItem('paymentData');
+            localStorage.removeItem('buyer_email');
+            sessionStorage.removeItem('paymentData');
+            sessionStorage.removeItem('buyer_email');
+            console.log('🗑️ Дані про оплату видалено з localStorage та sessionStorage');
+        }, 10000);
+    </script>
+</body>
+</html>
+
+
+

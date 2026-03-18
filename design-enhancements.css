@@ -1,0 +1,804 @@
+/* ===== DESIGN ENHANCEMENTS — візуальні покращення для преміум-вигляду ===== */
+/* Палітра: #FF7F50 #FFA07A #FF8C42 #FFF8DC #0a0a0a #1a1a1a */
+
+/* === 1. SCROLL PROGRESS — преміальний вигляд === */
+.scroll-progress {
+    height: 4px !important;
+    background: linear-gradient(90deg, #FF7F50 0%, #FFA07A 50%, #FF8C42 100%) !important;
+    box-shadow: 0 0 20px rgba(255, 127, 80, 0.5) !important;
+}
+
+/* === 2. КНОПКА НАВЕРХ === */
+.btn-back-to-top {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FF7F50 0%, #FF8C42 100%);
+    color: #FFF8DC;
+    border: 2px solid rgba(255, 248, 220, 0.3);
+    box-shadow: 0 4px 24px rgba(255, 127, 80, 0.4);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: opacity 0.35s ease, visibility 0.35s ease, transform 0.35s ease, box-shadow 0.3s ease;
+}
+
+.btn-back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.btn-back-to-top:hover {
+    background: linear-gradient(135deg, #FF8C42 0%, #FFA07A 100%);
+    box-shadow: 0 6px 32px rgba(255, 127, 80, 0.55);
+    transform: translateY(-2px);
+}
+
+.btn-back-to-top:active {
+    transform: translateY(0) scale(0.98);
+}
+
+@media (max-width: 768px) {
+    .btn-back-to-top {
+        bottom: 24px;
+        right: 20px;
+        width: 48px;
+        height: 48px;
+        font-size: 16px;
+    }
+}
+
+/* === 3. CTA БЛОК ПЕРЕД FOOTER === */
+.cta-banner {
+    position: relative;
+    padding: clamp(36px, 5vw, 56px) 24px;
+    background: linear-gradient(135deg, rgba(26, 16, 8, 0.98) 0%, rgba(10, 10, 10, 0.99) 100%);
+    text-align: center;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255, 127, 80, 0.12);
+}
+
+.cta-banner--top {
+    border-top: none;
+}
+
+.cta-banner::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #FF7F50, #FFA07A, #FF7F50, transparent);
+    border-radius: 4px 4px 0 0;
+    opacity: 0.9;
+}
+
+.cta-banner__glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 127, 80, 0.15) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.cta-banner__content {
+    position: relative;
+    z-index: 1;
+}
+
+.cta-banner__label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #FF8C42;
+    margin-bottom: 12px;
+}
+
+.cta-banner__title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 600;
+    color: #FFF8DC;
+    margin: 0 0 16px;
+    line-height: 1.2;
+}
+
+.cta-banner__title .accent {
+    background: linear-gradient(135deg, #FFA07A 0%, #FF7F50 50%, #FF8C42 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.cta-banner__text {
+    font-size: clamp(14px, 1.8vw, 16px);
+    color: rgba(255, 248, 220, 0.8);
+    max-width: 480px;
+    margin: 0 auto 28px;
+    line-height: 1.6;
+}
+
+.cta-banner__btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+}
+
+.cta-banner .btn {
+    padding: 14px 32px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.cta-banner .btn-outline-gold {
+    border-color: rgba(255, 127, 80, 0.6);
+    color: #FFA07A;
+}
+
+.cta-banner .btn-outline-gold:hover {
+    background: rgba(255, 127, 80, 0.15) !important;
+    color: #FFF8DC;
+    border-color: #FF7F50;
+}
+
+/* Кнопки "Обрати курс" — чіткий текст на фоні */
+.btn-gold,
+.btn-elegant,
+.cta-banner .btn-gold {
+    color: #0a0a0a !important;
+    -webkit-text-fill-color: #0a0a0a !important;
+}
+
+.btn-gold:hover,
+.btn-elegant:hover,
+.cta-banner .btn-gold:hover {
+    color: #0a0a0a !important;
+    -webkit-text-fill-color: #0a0a0a !important;
+}
+
+/* === 4. ВІДГУКИ — декоративні лапки === */
+.testimonial__card {
+    position: relative;
+}
+
+.testimonial__card::before {
+    content: '"';
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1;
+    color: rgba(255, 127, 80, 0.2);
+    pointer-events: none;
+}
+
+.testimonial__text {
+    position: relative;
+    z-index: 1;
+}
+
+/* === 5. КАРТКИ КУРСІВ — тонкий glow при hover === */
+.course__card-elegant:hover {
+    box-shadow: 0 12px 40px rgba(255, 127, 80, 0.12), 0 0 0 1px rgba(255, 140, 66, 0.15) !important;
+}
+
+.course__card-featured-elegant:hover,
+.course__card-vip:hover {
+    box-shadow: 0 16px 48px rgba(255, 127, 80, 0.18), 0 0 0 1px rgba(255, 140, 66, 0.25) !important;
+}
+
+/* === 6. ГАЛЕРЕЯ — покращений overlay === */
+.gallery__overlay {
+    background: linear-gradient(180deg, transparent 0%, rgba(10, 10, 10, 0.85) 100%) !important;
+}
+
+.gallery__view {
+    background: linear-gradient(135deg, #FF7F50, #FF6347) !important;
+    box-shadow: 
+        0 6px 24px rgba(255, 99, 71, 0.5),
+        0 0 30px -5px rgba(255, 127, 80, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+}
+
+.gallery__card-frame:hover .gallery__view {
+    transform: scale(1.12) !important;
+    box-shadow: 
+        0 8px 32px rgba(255, 99, 71, 0.6),
+        0 0 40px -5px rgba(255, 127, 80, 0.5) !important;
+}
+
+.gallery--two-cards .gallery__card-frame .gallery__view {
+    background: linear-gradient(135deg, #FF7F50, #FF6347) !important;
+    box-shadow: 
+        0 6px 24px rgba(255, 99, 71, 0.5),
+        0 0 30px -5px rgba(255, 127, 80, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Галерея 2 блоки — розйоб дизайн */
+.gallery--two-cards .gallery__card--premium {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery--two-cards .gallery__card-frame {
+    border-radius: 24px !important;
+    overflow: hidden !important;
+    background: linear-gradient(145deg, rgba(255, 248, 220, 0.2) 0%, rgba(255, 127, 80, 0.1) 50%, rgba(26, 18, 11, 0.5) 100%) !important;
+    border: 2px solid rgba(255, 180, 136, 0.25) !important;
+    box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 248, 220, 0.08),
+        0 0 40px -10px rgba(255, 127, 80, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+.gallery--two-cards .gallery__card--premium:hover {
+    transform: translateY(-8px) scale(1.02) !important;
+    box-shadow: 
+        0 24px 48px -12px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 127, 80, 0.25) !important;
+}
+
+.gallery--two-cards .gallery__card--works:hover {
+    transform: translateY(-8px) scale(1.02) !important;
+}
+
+.gallery--two-cards .gallery__card-frame:hover {
+    border-color: rgba(255, 127, 80, 0.4) !important;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Фото — однаковий розмір */
+.gallery--two-cards .gallery__photo {
+    overflow: hidden !important;
+    background: rgba(0, 0, 0, 0.2) !important;
+    border-radius: 14px !important;
+    position: relative !important;
+    min-height: 0 !important;
+    aspect-ratio: 1 !important;
+    transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+    box-shadow: 
+        0 4px 16px rgba(0, 0, 0, 0.3),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Фото в картках */
+.gallery--two-cards .gallery__photo img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    transition: transform 0.25s ease !important;
+}
+
+/* Фото з учнями (зліва) — object-position: center top, щоб обличчя були видно */
+.gallery__card-photos--students .gallery__photo img {
+    object-position: center top !important;
+}
+
+.gallery--two-cards .gallery__card-frame:hover .gallery__photo {
+    box-shadow: 
+        0 8px 24px rgba(0, 0, 0, 0.4),
+        0 0 20px -5px rgba(255, 127, 80, 0.2),
+        inset 0 0 0 1px rgba(255, 160, 120, 0.15) !important;
+}
+
+.gallery--two-cards .gallery__card-frame:hover .gallery__photo img {
+    transform: scale(1.03) !important;
+}
+
+/* Без віньєтки — щоб не затемнювати обличя */
+.gallery--two-cards .gallery__photo::after {
+    background: none !important;
+}
+
+/* 4 фото на весь блок — розйоб сітка */
+.gallery__card-photos--works,
+.gallery__card-photos--students {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    grid-template-rows: repeat(2, 1fr) !important;
+    gap: 16px !important;
+    aspect-ratio: 1 !important;
+    min-height: 300px !important;
+    padding: 18px !important;
+    overflow: hidden !important;
+}
+
+/* Ховаємо фото понад 4 — вони є в DOM для слайдера */
+.gallery__card-photos--works .gallery__photo:nth-child(n+5),
+.gallery__card-photos--students .gallery__photo:nth-child(n+5) {
+    display: none !important;
+}
+
+@media (max-width: 900px) {
+    .gallery__card-photos--works,
+    .gallery__card-photos--students {
+        min-height: 280px !important;
+        gap: 14px !important;
+        padding: 16px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .gallery__card-photos--works,
+    .gallery__card-photos--students {
+        min-height: 260px !important;
+        gap: 12px !important;
+        padding: 14px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery__card-photos--works,
+    .gallery__card-photos--students {
+        min-height: 240px !important;
+        gap: 10px !important;
+        padding: 12px !important;
+    }
+}
+
+/* Overlay тільки знизу — не перекриває людей на фото */
+.gallery--two-cards .gallery__card-frame .gallery__overlay {
+    background: linear-gradient(180deg, transparent 0%, transparent 65%, rgba(10, 10, 10, 0.9) 100%) !important;
+}
+
+.gallery--two-cards .gallery__info {
+    padding: 22px 18px 0 !important;
+    margin-top: 0 !important;
+    background: linear-gradient(180deg, rgba(20, 14, 10, 0.6) 0%, rgba(15, 10, 8, 0.9) 100%) !important;
+    border-top: 2px solid rgba(255, 127, 80, 0.2) !important;
+}
+
+.gallery--two-cards .gallery__info h4 {
+    font-size: 1.25em;
+    font-weight: 700;
+    color: #FFF8DC !important;
+    margin-bottom: 4px !important;
+    letter-spacing: 0.02em;
+}
+
+.gallery--two-cards .gallery__info-sub {
+    font-size: 0.92em;
+    color: rgba(255, 248, 220, 0.8) !important;
+}
+
+.gallery--two-cards .gallery__info-badge {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+    background: linear-gradient(135deg, rgba(255, 127, 80, 0.35), rgba(255, 140, 66, 0.2)) !important;
+    border: 2px solid rgba(255, 127, 80, 0.4) !important;
+    box-shadow: 0 4px 20px rgba(255, 127, 80, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+/* === 7. FOOTER — покращена верхня лінія, без зайвого простору внизу === */
+.footer {
+    position: relative;
+    margin-bottom: 0;
+}
+
+.footer::before {
+    height: 5px !important;
+    opacity: 0.85 !important;
+    box-shadow: 0 2px 20px rgba(255, 127, 80, 0.4) !important;
+}
+
+.footer__brand p {
+    color: rgba(255, 248, 220, 0.85) !important;
+    font-style: italic;
+}
+
+/* === 8. HERO SCROLL INDICATOR — витонченіший === */
+.hero__scroll-indicator {
+    color: rgba(255, 248, 220, 0.9) !important;
+}
+
+.hero__scroll-line {
+    background: linear-gradient(180deg, #FF7F50, transparent) !important;
+    opacity: 0.8 !important;
+}
+
+/* === 9. СЕКЦІЇ — декоративні акценти під заголовками (без дублів) === */
+.section__header:not(.company__header):not(.course-description__header)::after {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 3px;
+    background: linear-gradient(90deg, #FF7F50, rgba(255, 127, 80, 0.3));
+    border-radius: 2px;
+    margin: 20px auto 0;
+}
+
+/* === 10. SIDEBAR — активний пункт з акцентом === */
+.sidebar__link.active {
+    border-left-color: #FF7F50 !important;
+    background: rgba(255, 127, 80, 0.06) !important;
+}
+
+/* Соцмережі в sidebar — чіткі іконки */
+.sidebar__social a {
+    color: #FFA07A !important;
+    -webkit-text-fill-color: #FFA07A !important;
+}
+
+.sidebar__social a:hover {
+    color: #FFF8DC !important;
+    -webkit-text-fill-color: #FFF8DC !important;
+}
+
+/* Мобільне меню — іконки чіткі, не замиті */
+@media (max-width: 1024px) {
+    .mobile-menu__link i {
+        color: #FFA07A !important;
+        -webkit-text-fill-color: #FFA07A !important;
+    }
+
+    .mobile-menu__link:hover i,
+    .mobile-menu__link:active i {
+        color: #FF8C42 !important;
+        -webkit-text-fill-color: #FF8C42 !important;
+    }
+}
+
+/* === 11. ФОРМА БРОНЮВАННЯ — підсвітка полів та гарна кнопка відправити === */
+.booking__form input:focus,
+.booking__form textarea:focus {
+    border-color: rgba(255, 127, 80, 0.6) !important;
+    box-shadow: 0 0 0 3px rgba(255, 127, 80, 0.15) !important;
+}
+
+.booking__form .btn[type="submit"] {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 32px !important;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    background: linear-gradient(135deg, #FF7F50 0%, #FF8C42 50%, #FF7F50 100%) !important;
+    background-size: 200% 100%;
+    color: #FFF8DC !important;
+    -webkit-text-fill-color: #FFF8DC !important;
+    border: 2px solid rgba(255, 248, 220, 0.35) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 24px rgba(255, 127, 80, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.booking__form .btn[type="submit"] span,
+.booking__form .btn[type="submit"] i {
+    color: inherit !important;
+    -webkit-text-fill-color: inherit !important;
+}
+
+.booking__form .btn[type="submit"]:hover {
+    background-position: 100% 0;
+    box-shadow: 0 6px 32px rgba(255, 127, 80, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+}
+
+.booking__form .btn[type="submit"]:active {
+    transform: translateY(0);
+}
+
+.booking__form .btn[type="submit"] i {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.booking__form .btn[type="submit"]:hover i {
+    transform: translateX(4px);
+}
+
+/* === 12. GIFT БЛОК — подарунок виразніший === */
+.company__gift {
+    border-left: 4px solid #FF7F50 !important;
+    box-shadow: 0 4px 24px rgba(255, 127, 80, 0.1) !important;
+}
+
+.gift-icon {
+    color: #FF7F50 !important;
+}
+
+/* ===== ДОДАТКОВІ ФІЧІ ===== */
+
+/* === 13. TRUST STRIP === */
+.trust-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(16px, 3vw, 32px);
+    padding: 20px 24px;
+    background: rgba(10, 10, 10, 0.6);
+    border-top: 1px solid rgba(255, 127, 80, 0.1);
+    border-bottom: 1px solid rgba(255, 127, 80, 0.08);
+}
+
+.trust-strip__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: clamp(12px, 1.4vw, 14px);
+    color: rgba(255, 248, 220, 0.9);
+}
+
+.trust-strip__item i {
+    color: #FF8C42;
+    font-size: 16px;
+}
+
+@media (max-width: 600px) {
+    .trust-strip {
+        gap: 12px;
+        padding: 16px;
+    }
+}
+
+/* === 14. TOAST COPY === */
+.toast-copy {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #FF7F50 0%, #FF8C42 100%);
+    color: #FFF8DC;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 10001;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+    box-shadow: 0 4px 20px rgba(255, 127, 80, 0.4);
+}
+
+.toast-copy.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* === 16. HERO COUNTDOWN === */
+.hero__countdown {
+    flex-direction: row !important;
+    align-items: center;
+    gap: 6px;
+}
+
+.hero__countdown-label {
+    font-size: 11px;
+    color: rgba(255, 248, 220, 0.75);
+}
+
+.hero__countdown-value {
+    font-weight: 600;
+    font-size: 13px;
+    color: #FFA07A;
+}
+
+@media (max-width: 1024px) {
+    .hero__countdown {
+        display: none !important;
+    }
+}
+
+/* === 17. FOOTER SHARE === */
+.footer__share {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255, 248, 220, 0.08);
+}
+
+.footer__share-label {
+    font-size: 13px;
+    color: rgba(255, 248, 220, 0.7);
+}
+
+.footer__share-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 127, 80, 0.15);
+    color: #FFA07A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    border: 1px solid rgba(255, 127, 80, 0.25);
+    transition: all 0.25s ease;
+}
+
+.footer__share-btn:hover {
+    background: rgba(255, 127, 80, 0.3);
+    color: #FFF8DC;
+    transform: translateY(-2px);
+}
+
+/* Footer copy buttons */
+.footer__col ul li {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.footer__copy-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 248, 220, 0.5);
+    cursor: pointer;
+    padding: 4px;
+    font-size: 12px;
+    transition: color 0.2s ease;
+}
+
+.footer__copy-btn:hover {
+    color: #FF8C42;
+}
+
+/* === 18. PULSE НА CTA === */
+.btn-hero-cta {
+    animation: ctaPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes ctaPulse {
+    0%, 100% { box-shadow: 0 4px 24px rgba(255, 127, 80, 0.4); }
+    50% { box-shadow: 0 4px 32px rgba(255, 127, 80, 0.55); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-hero-cta {
+        animation: none;
+    }
+}
+
+/* ===== WOW-ПОЛІР — щоб клієнт був у захваті ===== */
+
+/* Trust strip — іконки з м'яким свіченням */
+.trust-strip__item i {
+    filter: drop-shadow(0 0 8px rgba(255, 140, 66, 0.4));
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+.trust-strip__item:hover i {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 12px rgba(255, 140, 66, 0.6));
+}
+
+/* Hero — теплий ambient glow під основним текстом */
+.hero__large-text-block {
+    position: relative;
+}
+.hero__large-text-block::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 60px;
+    background: radial-gradient(ellipse, rgba(255, 127, 80, 0.2) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Секції — заголовки з легким text-shadow для глибини */
+.section__title {
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Картки курсів — кнопка "Обрати" чіткіша при hover */
+.course__card-elegant .btn-elegant,
+.course__card-featured-elegant .btn-elegant,
+.course__card-vip .btn-elegant-vip {
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.course__card-elegant:hover .btn-elegant,
+.course__card-featured-elegant:hover .btn-elegant,
+.course__card-vip:hover .btn-elegant-vip {
+    box-shadow: 0 6px 28px rgba(255, 127, 80, 0.45);
+}
+
+/* Галерея — плавна поява overlay */
+.gallery__card-frame--clickable {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gallery__overlay {
+    transition: opacity 0.35s ease;
+}
+
+/* Відгуки — картка з глибиною */
+.testimonial__card.active {
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.35),
+        0 0 40px rgba(255, 127, 80, 0.08);
+}
+
+/* Footer — верхня лінія як преміум-акцент */
+.footer::before {
+    height: 5px !important;
+    background: linear-gradient(90deg, transparent, #FF7F50, #FF8C42, #FFA07A, #FF8C42, transparent) !important;
+    opacity: 0.9 !important;
+}
+
+/* CTA банер (якщо є) — більш виразний accent */
+.cta-banner__title .accent {
+    text-shadow: 0 0 30px rgba(255, 127, 80, 0.3);
+}
+
+/* Кнопка Наверх — при hover більш виразна */
+.btn-back-to-top:hover {
+    border-color: rgba(255, 248, 220, 0.5);
+}
+
+/* Програми — картки з м'яким свіченням при hover */
+.program__card:hover .program__card-glow,
+.program__card:hover .program__card-glow--accent {
+    opacity: 0.6;
+}
+
+/* Company gift — hover підсвітка */
+.company__gift:hover {
+    box-shadow: 0 8px 32px rgba(255, 127, 80, 0.2);
+}
+
+/* === 19. PRINT STYLES === */
+@media print {
+    .sidebar,
+    .mobile-header,
+    .mobile-menu,
+    .mobile-menu__backdrop,
+    .btn-back-to-top,
+    .scroll-progress,
+    .trust-strip,
+    .preloader,
+    .footer__share,
+    .payment-modal,
+    .success-modal {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
+    }
+
+    .section,
+    .hero,
+    .main-content {
+        background: transparent !important;
+    }
+
+    a[href^="#"] {
+        pointer-events: none;
+    }
+}

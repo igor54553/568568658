@@ -1,0 +1,1553 @@
+/* ===== PREMIUM & EDITORIAL REDESIGN ===== */
+/* Тільки існуюча палітра: #FF7F50 #FFA07A #FF6347 #FF8C42 #E55A2B #FFF8DC #F5F5DC #FFFEF0 #F0E68C #1f1f1f #2d2d2d #1a1a1a #000000 #0a0a0a #2d1b0f #B0B0B0 #D0D0D0 */
+
+/* ===== 0. ПЛАВНІСТЬ (Smoothness System) ===== */
+:root {
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Плавний скрол — scroll-padding-top та scroll-margin-top в performance.css */
+
+/* Фото-контейнери — фіксована висота, запобігає стрибкам при lazy-load */
+.company__photo-bg,
+.course-description__photo-bg,
+.courses__photo-bg,
+.gallery__photo-bg,
+.testimonials__photo-bg,
+.booking__photo-bg {
+    min-height: 100% !important;
+}
+
+/* Картки — без contain: layout (викликав лаги скролу) */
+.course__card,
+.benefit__item,
+.specialist__card,
+.testimonial__card {
+    contain: paint !important;
+}
+
+/* Scroll progress — scaleX для compositor-only (без reflow) */
+.scroll-progress {
+    width: 100% !important;
+    transform-origin: left !important;
+    transition: transform 0.08s linear !important;
+    will-change: transform !important;
+}
+
+/* Плавні кнопки фільтра галереї */
+.filter__btn {
+    transition: background 0.3s var(--ease-out-smooth), color 0.3s var(--ease-out-smooth),
+                border-color 0.3s var(--ease-out-smooth), transform 0.25s var(--ease-out-expo) !important;
+}
+
+.filter__btn:hover,
+.filter__btn.active {
+    transform: translateY(-1px);
+}
+
+/* Плавна галерея */
+#gallery .gallery__card {
+    transition: transform 0.3s var(--ease-out-expo), opacity 0.3s var(--ease-out-smooth) !important;
+}
+
+#gallery .gallery__card .gallery__card-photos,
+#gallery .gallery__card .gallery__overlay {
+    transition: opacity 0.35s var(--ease-out-smooth), transform 0.35s var(--ease-out-smooth) !important;
+}
+
+/* Плавні картки — transform швидше, box-shadow коротше (менше paint) */
+.course__card,
+.testimonial__card {
+    transition: transform 0.3s var(--ease-out-expo), box-shadow 0.25s var(--ease-out-expo),
+                border-color 0.25s ease !important;
+}
+
+/* Плавні кнопки */
+.btn, .btn-elegant, .btn-gold, .btn-hero-cta,
+.booking__form .btn {
+    transition: background 0.35s var(--ease-out-smooth), box-shadow 0.35s var(--ease-out-smooth),
+                transform 0.3s var(--ease-out-expo), border-color 0.3s ease !important;
+}
+
+/* Плавне мобільне меню */
+.mobile-menu {
+    transition: opacity 0.3s var(--ease-out-smooth), visibility 0.3s,
+                transform 0.35s var(--ease-out-expo) !important;
+}
+
+.mobile-menu__link {
+    transition: color 0.25s ease, background 0.25s ease !important;
+}
+
+/* Плавний sidebar active */
+.sidebar__link {
+    transition: color 0.3s var(--ease-out-smooth), background 0.3s var(--ease-out-smooth),
+                border-color 0.3s ease !important;
+}
+
+/* ===== 1. ТИПОГРАФІКА (Hierarchy & Contrast) ===== */
+body {
+    line-height: 1.6 !important;
+}
+
+/* ===== 1b. ДИЗАЙН-ПОКРАЩЕННЯ ===== */
+/* Section labels — editorial стиль з акцентною лінією зліва */
+.section__label {
+    position: relative !important;
+    padding-left: 44px !important;
+    margin-bottom: 18px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.18em !important;
+    text-transform: uppercase !important;
+    color: #FF8C42 !important;
+}
+
+.section__label::after {
+    content: '' !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 28px !important;
+    height: 2px !important;
+    background: linear-gradient(90deg, #FF7F50, rgba(255, 127, 80, 0.4)) !important;
+}
+
+/* Section titles — легкий градієнт для accent-text */
+.accent-text {
+    background: linear-gradient(135deg, #FFA07A 0%, #FF7F50 50%, #FF6347 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+/* Filter buttons — рефайновані pills */
+#gallery .filter__btn {
+    padding: 12px 28px !important;
+    border: 1px solid rgba(255, 127, 80, 0.25) !important;
+    background: rgba(255, 248, 220, 0.04) !important;
+    color: rgba(255, 248, 220, 0.85) !important;
+    font-size: 13px !important;
+    letter-spacing: 0.08em !important;
+    border-radius: 100px !important;
+}
+
+#gallery .filter__btn:hover {
+    background: rgba(255, 127, 80, 0.12) !important;
+    border-color: rgba(255, 127, 80, 0.4) !important;
+    color: #FFF8DC !important;
+}
+
+#gallery .filter__btn.active {
+    background: linear-gradient(135deg, #FF7F50, #FF6347) !important;
+    border-color: transparent !important;
+    color: #FFF8DC !important;
+    box-shadow: 0 4px 20px rgba(255, 127, 80, 0.35) !important;
+}
+
+/* Hero info bar — більш преміум */
+.hero__info-bar {
+    padding: 14px 40px !important;
+    background: rgba(0, 0, 0, 0.35) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 127, 80, 0.15) !important;
+    border-radius: 100px !important;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2) !important;
+}
+
+.hero__info-date-badge {
+    background: linear-gradient(135deg, rgba(255, 127, 80, 0.25), rgba(255, 99, 71, 0.2)) !important;
+    padding: 6px 16px !important;
+    border-radius: 100px !important;
+    border: 1px solid rgba(255, 127, 80, 0.35) !important;
+}
+
+/* Gallery cards — hover вже в .gallery__card-frame */
+
+/* Course cards hover — перевизначено в Luxury Refinement */
+
+/* CTA кнопка — преміум відчуття */
+.btn-hero-cta {
+    box-shadow: 0 10px 32px rgba(255, 127, 80, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1) inset !important;
+}
+
+.btn-hero-cta:hover {
+    box-shadow: 0 16px 40px rgba(255, 127, 80, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.15) inset !important;
+}
+
+/* Hero description box — тонкий рефайн */
+.hero__description-box {
+    border: 1px solid rgba(255, 127, 80, 0.18) !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Section header divider — декоративна лінія під заголовком */
+.company__header-line,
+.course-description__header-line {
+    height: 1px !important;
+    background: linear-gradient(90deg, rgba(255, 127, 80, 0.4), transparent) !important;
+    max-width: 80px !important;
+    margin-top: 24px !important;
+    border: none !important;
+}
+
+/* Sidebar — тонка акцентна лінія для active */
+.sidebar__link.active::before {
+    background: linear-gradient(90deg, #FF7F50, #FF8C42) !important;
+    height: 2px !important;
+}
+
+/* Scroll progress — мʼякий glow */
+.scroll-progress {
+    box-shadow: 0 0 16px rgba(255, 127, 80, 0.4) !important;
+}
+
+/* Mobile header — чистий вигляд */
+.mobile-header {
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-bottom: 1px solid rgba(255, 127, 80, 0.08) !important;
+}
+
+/* Кнопка меню — тільки плашки (смуги), без фону */
+.mobile-menu-toggle {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+.mobile-menu-toggle span {
+    box-shadow: none !important;
+}
+
+/* Hero name badge — стриманий */
+.hero__name-badge {
+    letter-spacing: 0.2em !important;
+    font-size: 9px !important;
+    padding: 5px 12px !important;
+    border: 1px solid rgba(255, 127, 80, 0.25) !important;
+    border-radius: 0 !important;
+    font-weight: 500 !important;
+}
+
+/* ===== 1c. ДОДАТКОВІ ДИЗАЙН-ПОКРАЩЕННЯ ===== */
+/* Gallery overlay — елегантний градієнт замість суцільного */
+#gallery .gallery__overlay {
+    background: linear-gradient(180deg, transparent 0%, rgba(26, 16, 8, 0.4) 40%, rgba(13, 8, 4, 0.92) 100%) !important;
+}
+
+#gallery .gallery__view {
+    background: rgba(255, 127, 80, 0.2) !important;
+    border: 1px solid rgba(255, 127, 80, 0.4) !important;
+    color: #FFF8DC !important;
+    transition: all 0.35s var(--ease-out-smooth) !important;
+}
+
+#gallery .gallery__view:hover {
+    background: rgba(255, 127, 80, 0.4) !important;
+    transform: scale(1.08) !important;
+}
+
+/* Gallery info — типографіка */
+#gallery .gallery__info {
+    padding: 24px 28px !important;
+}
+
+#gallery .gallery__info h4 {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: clamp(18px, 2vw, 22px) !important;
+    letter-spacing: -0.01em !important;
+}
+
+#gallery .gallery__info span {
+    font-size: 12px !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    opacity: 0.85 !important;
+}
+
+/* Testimonial cards — зірки та аватар */
+.testimonial__stars i {
+    color: #FF8C42 !important;
+    text-shadow: 0 0 12px rgba(255, 127, 80, 0.3) !important;
+}
+
+.testimonial__avatar {
+    border: 2px solid rgba(255, 127, 80, 0.3) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Booking form — рефайн інпутів */
+.booking__form input,
+.booking__form textarea {
+    border: 1px solid rgba(255, 127, 80, 0.15) !important;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.booking__form input:focus,
+.booking__form textarea:focus {
+    border-color: rgba(255, 127, 80, 0.45) !important;
+    box-shadow: 0 0 0 3px rgba(255, 127, 80, 0.12) !important;
+    outline: none !important;
+}
+
+/* Booking contact items */
+.booking__contact-item {
+    padding: 16px 20px !important;
+    background: rgba(255, 127, 80, 0.04) !important;
+    border: 1px solid rgba(255, 127, 80, 0.1) !important;
+    border-radius: 12px !important;
+    transition: all 0.3s var(--ease-out-smooth) !important;
+}
+
+.booking__contact-item:hover {
+    background: rgba(255, 127, 80, 0.08) !important;
+    border-color: rgba(255, 127, 80, 0.2) !important;
+}
+
+.booking__contact-item i {
+    color: #FF8C42 !important;
+}
+
+/* Company stats — картки */
+.company__stat {
+    padding: 20px 24px !important;
+    background: rgba(255, 127, 80, 0.05) !important;
+    border: 1px solid rgba(255, 127, 80, 0.12) !important;
+    border-radius: 12px !important;
+    transition: all 0.35s var(--ease-out-smooth) !important;
+}
+
+.company__stat:hover {
+    background: rgba(255, 127, 80, 0.1) !important;
+    border-color: rgba(255, 127, 80, 0.25) !important;
+    transform: translateY(-2px) !important;
+}
+
+.company__stat-num {
+    color: #FF8C42 !important;
+}
+
+/* Footer — рефайн */
+.footer {
+    border-top: 1px solid rgba(255, 127, 80, 0.08) !important;
+}
+
+.footer__logo i {
+    color: #FF8C42 !important;
+}
+
+.footer__social a {
+    background: rgba(255, 127, 80, 0.08) !important;
+    border: 1px solid rgba(255, 127, 80, 0.2) !important;
+    color: #FF8C42 !important;
+}
+
+.footer__social a:hover {
+    background: #FF7F50 !important;
+    border-color: #FF7F50 !important;
+    color: #FFF8DC !important;
+}
+
+.footer__col h4 {
+    color: #FF8C42 !important;
+    font-family: 'Cormorant Garamond', serif !important;
+}
+
+.footer__col ul li a:hover {
+    color: #FF8C42 !important;
+}
+
+/* Hero scroll indicator */
+.hero__scroll-indicator {
+    color: rgba(255, 140, 66, 0.95) !important;
+}
+
+.hero__scroll-indicator:hover {
+    color: #FFF8DC !important;
+}
+
+.hero__scroll-line {
+    background: linear-gradient(180deg, #FF8C42, rgba(255, 127, 80, 0.4)) !important;
+}
+
+/* Company gift block */
+.company__gift {
+    border: 1px solid rgba(255, 127, 80, 0.2) !important;
+    border-radius: 16px !important;
+    padding: 24px 28px !important;
+    background: rgba(255, 127, 80, 0.04) !important;
+}
+
+.gift-icon {
+    color: #FF8C42 !important;
+}
+
+/* Course cards — кнопка "Обрати" */
+.course__card .btn {
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em !important;
+}
+
+/* Testimonial carousel nav */
+.testimonial__nav {
+    background: rgba(255, 127, 80, 0.15) !important;
+    border: 1px solid rgba(255, 127, 80, 0.3) !important;
+    color: #FFF8DC !important;
+}
+
+.testimonial__nav:hover {
+    background: rgba(255, 127, 80, 0.3) !important;
+}
+
+/* Section header lines — gallery, testimonials, booking */
+#gallery .section__title::after,
+#testimonials .section__title::after,
+#booking .section__title::after {
+    content: '' !important;
+    display: block !important;
+    width: 56px !important;
+    height: 1px !important;
+    background: rgba(255, 127, 80, 0.45) !important;
+    margin-top: 24px !important;
+}
+
+h1, h2, h3, h4, h5, h6,
+.section__title,
+.hero__large-text-inner,
+.program__card-title,
+.course__card h3 {
+    font-family: 'Cormorant Garamond', serif !important;
+    letter-spacing: -0.02em !important;
+}
+
+.section__label,
+.section__description,
+.course__description,
+.program__card-text,
+.testimonial__text,
+.booking__description {
+    font-family: 'Poppins', sans-serif !important;
+    letter-spacing: 0.02em !important;
+}
+
+h1, .hero__large-text-inner {
+    letter-spacing: -0.03em !important;
+}
+
+.section__title {
+    font-size: clamp(40px, 6vw, 80px) !important;
+    letter-spacing: -0.02em !important;
+}
+
+p, .section__description, .company__description,
+.program__card-text, .course__description {
+    line-height: 1.6 !important;
+}
+
+/* ===== 2. ВІДСТУПИ (The Luxury of Space) ===== */
+.section {
+    padding: clamp(120px, 14vw, 160px) 0 !important;
+}
+
+.container {
+    padding: 0 clamp(24px, 5vw, 80px) !important;
+}
+
+.section__header {
+    margin-bottom: clamp(64px, 8vw, 120px) !important;
+}
+
+/* Картки — внутрішні відступи мін. 40px */
+.program__card-inner {
+    padding: clamp(40px, 5vw, 56px) !important;
+}
+
+.course__card {
+    padding: clamp(40px, 4.5vw, 52px) !important;
+}
+
+.testimonial__card {
+    padding: clamp(40px, 4vw, 48px) !important;
+}
+
+/* ===== 3. НАВЧАЛЬНІ ПРОГРАМИ — АЛЯ ЗОШИТ ===== */
+.course-description__bento {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+}
+
+@media (min-width: 768px) {
+    .course-description__bento {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 24px !important;
+    }
+}
+
+@media (min-width: 1100px) {
+    .course-description__bento {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 28px !important;
+    }
+}
+
+/* ===== 4. SUBTLE UI (тонкі рамки та тіні) ===== */
+.course__card,
+.testimonial__card,
+.company__content,
+.booking__form-wrapper {
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.03) !important;
+}
+
+.course__card:hover,
+.testimonial__card:hover {
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Прибрати товсті градієнтні рамки */
+.program__card::before {
+    display: none !important;
+}
+
+/* ===== 4b. НАВЧАЛЬНІ ПРОГРАМИ — АЛЯ ЗОШИТ ===== */
+
+#course-description .program__card {
+    position: relative;
+    transition: transform 0.35s ease;
+}
+
+#course-description .program__card:hover {
+    transform: translateY(-3px);
+}
+
+#course-description .program__card-inner {
+    display: block !important;
+    height: 100% !important;
+    padding: clamp(28px, 3.5vw, 40px) clamp(28px, 3.5vw, 40px) clamp(28px, 3.5vw, 40px) 48px !important;
+    background: 
+        repeating-linear-gradient(
+            transparent,
+            transparent 27px,
+            rgba(180, 100, 60, 0.15) 27px,
+            rgba(180, 100, 60, 0.15) 28px
+        ),
+        linear-gradient(180deg, #FFFEF5 0%, #FFF8DC 40%, #F8F0E0 100%) !important;
+    border: 1px solid rgba(45, 27, 15, 0.12) !important;
+    border-left: 28px solid #FF6347 !important;
+    border-radius: 0 !important;
+    box-shadow: 
+        0 6px 24px rgba(45, 27, 15, 0.22),
+        0 0 0 1px rgba(45, 27, 15, 0.06),
+        3px 3px 10px rgba(0, 0, 0, 0.08),
+        inset 36px 0 0 -30px rgba(255, 99, 71, 0.08) !important;
+    overflow: visible;
+    transition: box-shadow 0.35s ease;
+    position: relative;
+    clip-path: polygon(
+        0 0, 100% 0,
+        99% 6%, 100% 14%, 97% 22%, 100% 30%, 98% 38%, 100% 46%, 99% 54%, 100% 62%,
+        96% 70%, 100% 78%, 98% 86%, 100% 94%, 97% 100%, 0 100%
+    );
+}
+
+#course-description .program__card:hover .program__card-inner {
+    box-shadow: 
+        0 10px 32px rgba(45, 27, 15, 0.22),
+        4px 4px 12px rgba(0, 0, 0, 0.08),
+        inset 36px 0 0 -30px rgba(255, 99, 71, 0.1) !important;
+}
+
+#course-description .program__card-shine,
+#course-description .program__card-glow,
+#course-description .program__card-fold {
+    display: none !important;
+}
+
+#course-description .program__card-num {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2px !important;
+    color: #B83C2A !important;
+    margin-bottom: 14px !important;
+}
+
+#course-description .program__card-seal {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 48px !important;
+    height: 48px !important;
+    margin-bottom: 16px !important;
+    border-radius: 50% !important;
+}
+
+#course-description .program__card--hero .program__card-inner,
+#course-description .program__card--wide .program__card-inner {
+    display: block !important;
+}
+
+#course-description .program__card--hero .program__card-seal,
+#course-description .program__card--wide .program__card-seal {
+    grid-row: unset !important;
+    grid-column: unset !important;
+}
+
+#course-description .program__card-title {
+    font-size: clamp(18px, 1.8vw, 22px) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+    color: #0a0705 !important;
+    -webkit-text-fill-color: #0a0705 !important;
+    margin-bottom: 14px !important;
+    line-height: 1.35 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Featured (Преміум) — заголовок чітко видно на теплому фоні */
+#course-description .program__card--featured .program__card-title {
+    color: #1a0f08 !important;
+    -webkit-text-fill-color: #1a0f08 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.12) !important;
+}
+
+#course-description .program__card-text {
+    font-size: clamp(14px, 1.4vw, 15px) !important;
+    line-height: 1.75 !important;
+    color: #1a120b !important;
+    margin-bottom: 18px !important;
+    font-weight: 500 !important;
+}
+
+#course-description .program__card-meta {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+}
+
+#course-description .program__card-meta span {
+    padding: 6px 14px !important;
+    background: rgba(255, 99, 71, 0.12) !important;
+    border: 1px solid rgba(255, 99, 71, 0.45) !important;
+    border-radius: 2px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.05em !important;
+    color: #B83C2A !important;
+    transition: background 0.25s ease;
+}
+
+#course-description .program__card-meta span:hover {
+    background: rgba(255, 99, 71, 0.1) !important;
+}
+
+#course-description .program__card--hero .program__card-inner {
+    border-left-width: 32px !important;
+}
+
+#course-description .program__card--featured .program__card-inner {
+    background: 
+        repeating-linear-gradient(
+            transparent,
+            transparent 27px,
+            rgba(200, 120, 80, 0.18) 27px,
+            rgba(200, 120, 80, 0.18) 28px
+        ),
+        linear-gradient(180deg, #FFF0E0 0%, #FFE8D0 50%, #FFE0C0 100%) !important;
+    border: 1px solid rgba(45, 27, 15, 0.15) !important;
+    border-left: 28px solid #FF7F50 !important;
+}
+
+#course-description .program__card--featured:hover .program__card-inner {
+    box-shadow: 
+        0 10px 32px rgba(45, 27, 15, 0.22),
+        inset 36px 0 0 -30px rgba(255, 127, 80, 0.12) !important;
+}
+
+#course-description .program__card-badge {
+    position: static !important;
+    display: inline-block !important;
+    margin-bottom: 12px !important;
+    margin-right: 8px !important;
+    padding: 4px 14px !important;
+    background: #FF7F50 !important;
+    color: #FFF8DC !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.15em !important;
+    border-radius: 1px !important;
+    border: 1px solid rgba(255, 99, 71, 0.5) !important;
+}
+
+#course-description .program__card--wide .program__card-inner {
+    border-left-color: #FF8C42 !important;
+}
+
+#course-description .program__card-seal--wax,
+#course-description .program__card-seal--gold {
+    border-color: rgba(255, 99, 71, 0.5) !important;
+}
+
+#course-description .program__card-seal i {
+    color: #FFF8DC !important;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3)) !important;
+}
+
+
+/* ===== 5. КНОПКИ CTA (мін. або масивні) ===== */
+.btn,
+.btn-elegant,
+.btn-gold,
+.btn-hero-cta {
+    background: #FF7F50 !important;
+    color: #FFF8DC !important;
+    border: none !important;
+    padding: 18px 40px !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.05em !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+}
+
+.btn:hover,
+.btn-elegant:hover,
+.btn-gold:hover {
+    background: #FF8C42 !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Мінімалістичний варіант для другорядних кнопок */
+.btn-outline-gold,
+.booking__form .btn {
+    background: transparent !important;
+    border-bottom: 2px solid #FF7F50 !important;
+    border-radius: 0 !important;
+    padding: 14px 0 !important;
+}
+
+/* ===== 6. АСИМЕТРІЯ — текст зліва, зображення зі зміщенням ===== */
+.company__content {
+    display: grid !important;
+    grid-template-columns: 0.55fr 0.45fr !important;
+    gap: clamp(60px, 8vw, 120px) !important;
+    align-items: start !important;
+}
+
+.company__text {
+    padding-right: 0 !important;
+}
+
+.company__video-wrapper {
+    margin-left: 10% !important;
+    margin-top: 5% !important;
+}
+
+@media (max-width: 768px) {
+    .company__video-wrapper {
+        margin-left: 0 !important;
+        margin-top: 0 !important;
+    }
+    
+    /* Блок 2 — Company: фікс layout на мобільних */
+    .company__content {
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: 1fr !important;
+        gap: 32px !important;
+        align-items: stretch !important;
+    }
+    
+    .company__text {
+        order: 1 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-right: 0 !important;
+    }
+    
+    .company__stats {
+        flex-wrap: wrap !important;
+        gap: 12px !important;
+    }
+    
+    .company__video-wrapper {
+        order: 2 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    
+    .company .section__header {
+        margin-bottom: 32px !important;
+    }
+    
+    .company .container {
+        padding: 0 clamp(16px, 4vw, 24px) !important;
+        overflow-x: hidden !important;
+    }
+    
+    .company.section {
+        overflow-x: hidden !important;
+    }
+}
+
+/* Блок 3 — Course Description: видимість заголовків на мобільних */
+@media (max-width: 768px) {
+    .course-description .section__header {
+        margin-bottom: 36px !important;
+    }
+    
+    .course-description .section__label {
+        color: #FF8C42 !important;
+        padding-left: 40px !important;
+    }
+    
+    .course-description .section__title {
+        color: #FFF8DC !important;
+        -webkit-text-fill-color: #FFF8DC !important;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8), 0 0 24px rgba(0, 0, 0, 0.5) !important;
+    }
+    
+    .course-description .section__title .accent-text {
+        color: #FFA07A !important;
+        -webkit-text-fill-color: #FFA07A !important;
+        background: none !important;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8) !important;
+    }
+    
+    .course-description .container {
+        padding: 0 clamp(16px, 4vw, 24px) !important;
+    }
+    
+    .course-description__bento {
+        gap: 16px !important;
+    }
+    
+    #course-description .program__card-inner {
+        padding: clamp(24px, 5vw, 32px) clamp(24px, 5vw, 32px) clamp(24px, 5vw, 32px) 40px !important;
+    }
+    
+    .course-description.section {
+        overflow-x: hidden !important;
+    }
+}
+
+/* ===== 6b. ОПТИМІЗАЦІЯ ПРОДУКТИВНОСТІ (менше лагів) ===== */
+/* GPU-шар для фото-фонів (менше repaint) */
+.course-description__photo-bg,
+.courses__photo-bg,
+.testimonials__photo-bg {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+/* contain — ізоляція paint для карток (менше repaint) */
+.gallery__card,
+.expertise__card,
+.master__card,
+.testimonial__card,
+.course-description__card {
+    contain: paint;
+}
+
+/* content-visibility вимкнено — викликало стрибки при скролі між секціями */
+
+/* will-change — тільки для активно анімованих елементів */
+.hero__portrait,
+.hero__leaf {
+    will-change: transform;
+}
+
+/* Менше частинок на мобільних — менше навантаження */
+@media (max-width: 1024px) {
+    .animated-bg .particle:nth-child(n+4) {
+        opacity: 0 !important;
+        pointer-events: none;
+    }
+    .hero__particles .particle:nth-child(n+6) {
+        display: none !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .animated-bg .particle {
+        display: none !important;
+    }
+}
+
+/* Планшет — менше частинок для плавності */
+@media (max-width: 1024px) {
+    .hero__particles .particle:nth-child(n+4) {
+        display: none !important;
+    }
+}
+
+/* Спрощені анімації при reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    .particle,
+    .hero__particles .particle,
+    .animated-bg .particle {
+        animation: none !important;
+    }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.08s !important;
+    }
+}
+
+/* ===== 7. ГАЛЕРЕЯ — 3 ПРЕМІАЛЬНІ КАРТКИ ===== */
+/* Секція галереї — професійний блок */
+#gallery.section {
+    position: relative !important;
+}
+
+#gallery .section__header {
+    margin-bottom: clamp(48px, 6vw, 72px) !important;
+}
+
+#gallery .section__label {
+    margin-bottom: 12px !important;
+}
+
+#gallery .section__title {
+    font-size: clamp(28px, 3.2vw, 40px) !important;
+    line-height: 1.2 !important;
+}
+
+.gallery__grid--premium {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: clamp(24px, 3vw, 40px) !important;
+    max-width: 1180px !important;
+    margin: 0 auto !important;
+    padding: 0 8px !important;
+}
+
+.gallery__card--premium {
+    display: flex !important;
+    flex-direction: column !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+.gallery__card-frame {
+    position: relative !important;
+    overflow: hidden !important;
+    border-radius: 6px !important;
+    background: linear-gradient(145deg, rgba(255, 248, 220, 0.04) 0%, rgba(255, 127, 80, 0.03) 100%) !important;
+    border: 1px solid rgba(255, 127, 80, 0.12) !important;
+    box-shadow: 
+        0 2px 12px rgba(0, 0, 0, 0.12),
+        0 0 0 1px rgba(0, 0, 0, 0.03) inset !important;
+    padding: 14px !important;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.gallery__card--premium:hover .gallery__card-frame {
+    border-color: rgba(255, 127, 80, 0.35) !important;
+    box-shadow: 
+        0 16px 40px rgba(0, 0, 0, 0.22),
+        0 0 0 1px rgba(255, 127, 80, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    transform: translateY(-6px) !important;
+}
+
+/* Декор — кути */
+.gallery__card-decor {
+    position: absolute !important;
+    width: 24px !important;
+    height: 24px !important;
+    border-color: rgba(255, 127, 80, 0.35) !important;
+    border-style: solid !important;
+    border-width: 0 !important;
+    z-index: 2 !important;
+    opacity: 0.85 !important;
+    transition: opacity 0.3s ease, border-color 0.3s ease !important;
+}
+
+.gallery__card-decor--tl {
+    top: 10px !important;
+    left: 10px !important;
+    border-top-width: 1.5px !important;
+    border-left-width: 1.5px !important;
+}
+
+.gallery__card-decor--br {
+    bottom: 10px !important;
+    right: 10px !important;
+    border-bottom-width: 1.5px !important;
+    border-right-width: 1.5px !important;
+}
+
+.gallery__card--premium:hover .gallery__card-decor {
+    opacity: 1 !important;
+    border-color: rgba(255, 127, 80, 0.6) !important;
+}
+
+/* Сітка фотографій 2x2 */
+.gallery__card-photos {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    grid-template-rows: 1fr 1fr !important;
+    gap: 8px !important;
+    aspect-ratio: 1 !important;
+    border-radius: 4px !important;
+    overflow: hidden !important;
+}
+
+.gallery__photo {
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.gallery__photo img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.gallery__card--premium:hover .gallery__photo img {
+    transform: scale(1.05) !important;
+}
+
+.gallery__card-frame .gallery__overlay {
+    position: absolute !important;
+    inset: 14px !important;
+    background: linear-gradient(180deg, transparent 0%, rgba(26, 16, 8, 0.25) 45%, rgba(13, 8, 4, 0.88) 100%) !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    padding: 20px !important;
+    opacity: 0 !important;
+    transition: opacity 0.3s ease !important;
+}
+
+.gallery__card--premium:hover .gallery__overlay {
+    opacity: 1 !important;
+}
+
+.gallery__card-frame .gallery__view {
+    background: rgba(255, 127, 80, 0.2) !important;
+    border: 1px solid rgba(255, 127, 80, 0.45) !important;
+    color: #FFF8DC !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 15px !important;
+    transition: all 0.25s ease !important;
+}
+
+.gallery__card-frame .gallery__view:hover {
+    background: rgba(255, 127, 80, 0.45) !important;
+    transform: scale(1.08) !important;
+}
+
+/* Інфо під фото */
+.gallery__card--premium .gallery__info {
+    padding: 22px 8px 0 !important;
+    text-align: center !important;
+    background: transparent !important;
+}
+
+.gallery__info-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 34px !important;
+    height: 34px !important;
+    margin-bottom: 14px !important;
+    background: linear-gradient(135deg, rgba(255, 127, 80, 0.12), rgba(255, 140, 66, 0.08)) !important;
+    border: 1px solid rgba(255, 127, 80, 0.22) !important;
+    border-radius: 50% !important;
+    color: #FF8C42 !important;
+    font-size: 13px !important;
+}
+
+.gallery__card--premium .gallery__info h4 {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: clamp(17px, 1.7vw, 21px) !important;
+    font-weight: 600 !important;
+    color: #FFF8DC !important;
+    margin-bottom: 8px !important;
+    letter-spacing: -0.01em !important;
+    line-height: 1.3 !important;
+}
+
+.gallery__info-sub {
+    font-size: 11px !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: rgba(255, 248, 220, 0.65) !important;
+    line-height: 1.4 !important;
+}
+
+.gallery__filter {
+    display: none !important;
+}
+
+/* Клік по всій картці — курсор */
+.gallery__card-frame--clickable {
+    cursor: pointer !important;
+    -webkit-tap-highlight-color: transparent !important;
+    touch-action: manipulation !important;
+}
+
+/* Планшет — 1 колонка */
+@media (max-width: 900px) {
+    .gallery__grid--premium {
+        grid-template-columns: 1fr !important;
+        gap: 32px !important;
+        max-width: 420px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+    
+    .gallery__card-photos {
+        aspect-ratio: 4 / 3 !important;
+    }
+    
+    #gallery .section__header {
+        margin-bottom: 40px !important;
+    }
+}
+
+/* Мобільний — компактні відступи */
+@media (max-width: 768px) {
+    #gallery.section {
+        padding-top: clamp(60px, 12vw, 80px) !important;
+        padding-bottom: clamp(60px, 12vw, 80px) !important;
+    }
+    
+    #gallery .section__header {
+        margin-bottom: 32px !important;
+    }
+    
+    #gallery .section__title {
+        font-size: clamp(24px, 6vw, 32px) !important;
+    }
+    
+    .gallery__grid--premium {
+        gap: 28px !important;
+        max-width: 100% !important;
+        padding: 0 4px !important;
+    }
+    
+    .gallery__card-frame {
+        padding: 10px !important;
+    }
+    
+    .gallery__card-decor--tl {
+        top: 6px !important;
+        left: 6px !important;
+    }
+    
+    .gallery__card-decor--br {
+        bottom: 6px !important;
+        right: 6px !important;
+    }
+    
+    .gallery__card-decor {
+        width: 20px !important;
+        height: 20px !important;
+    }
+    
+    .gallery__card-photos {
+        gap: 6px !important;
+    }
+    
+    .gallery__card--premium .gallery__info {
+        padding: 18px 4px 0 !important;
+    }
+    
+    .gallery__info-badge {
+        width: 32px !important;
+        height: 32px !important;
+        margin-bottom: 10px !important;
+        font-size: 12px !important;
+    }
+    
+    .gallery__card--premium .gallery__info h4 {
+        font-size: clamp(16px, 4.5vw, 20px) !important;
+    }
+    
+    .gallery__info-sub {
+        font-size: 10px !important;
+    }
+}
+
+/* Дуже малі екрани */
+@media (max-width: 480px) {
+    #gallery .section__header {
+        margin-bottom: 24px !important;
+    }
+    
+    .gallery__grid--premium {
+        gap: 24px !important;
+    }
+    
+    .gallery__card-frame {
+        padding: 8px !important;
+    }
+    
+    .gallery__card-decor {
+        width: 16px !important;
+        height: 16px !important;
+    }
+    
+    .gallery__card-decor--tl {
+        top: 5px !important;
+        left: 5px !important;
+    }
+    
+    .gallery__card-decor--br {
+        bottom: 5px !important;
+        right: 5px !important;
+    }
+}
+
+/* Hero info bar — «Реєстрація відкрита» не зїжджає на мобільних */
+@media (max-width: 768px) {
+    .hero__info-bar {
+        padding: 0 20px !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 10px !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .hero__info-item,
+    .hero__info-item--right {
+        min-width: 0 !important;
+        flex: 0 1 auto !important;
+    }
+    .hero__info-date-badge {
+        font-size: 11px !important;
+        padding: 8px 14px !important;
+        white-space: nowrap !important;
+        overflow: visible !important;
+        min-width: fit-content !important;
+    }
+}
+
+/* ===== 8. ELEGANT ATELIER — дорогий елегантний дизайн ===== */
+/* Section label — подвійна акцентна лінія (як у luxury-брендів) */
+.section__label {
+    font-size: 9px !important;
+    letter-spacing: 0.28em !important;
+    color: rgba(255, 200, 160, 0.95) !important;
+    font-weight: 500 !important;
+}
+
+.section__label::before {
+    content: '' !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 28px !important;
+    height: 1px !important;
+    background: rgba(255, 140, 66, 0.65) !important;
+}
+
+.section__label::after {
+    content: '' !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: calc(50% + 5px) !important;
+    width: 16px !important;
+    height: 1px !important;
+    background: rgba(255, 140, 66, 0.4) !important;
+}
+
+/* Section title — оптична ієрархія */
+.section__title {
+    font-size: clamp(34px, 4.8vw, 68px) !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.04em !important;
+    font-weight: 600 !important;
+    color: rgba(255, 248, 220, 0.98) !important;
+}
+
+/* Accent text — теплий відтінок з глибиною */
+.accent-text {
+    background: none !important;
+    color: #FFB088 !important;
+    -webkit-text-fill-color: #FFB088 !important;
+    text-shadow: 
+        0 0 40px rgba(255, 140, 66, 0.12),
+        0 1px 2px rgba(0, 0, 0, 0.25),
+        0 2px 6px rgba(255, 127, 80, 0.06) !important;
+}
+
+/* Картки — багатошарові теплі тіні (як папір на столі) */
+.course__card,
+.course__card-elegant,
+.course__card-featured-elegant {
+    border: 1px solid rgba(255, 248, 220, 0.04) !important;
+    box-shadow: 
+        0 1px 0 rgba(255, 255, 255, 0.04) inset,
+        0 2px 4px rgba(45, 27, 15, 0.06),
+        0 8px 24px rgba(26, 16, 8, 0.08),
+        0 24px 56px rgba(13, 8, 4, 0.06) !important;
+}
+
+.course__card:hover,
+.course__card-elegant:hover {
+    border-color: rgba(255, 180, 136, 0.12) !important;
+    box-shadow: 
+        0 1px 0 rgba(255, 255, 255, 0.06) inset,
+        0 4px 12px rgba(45, 27, 15, 0.08),
+        0 16px 40px rgba(26, 16, 8, 0.1),
+        0 40px 80px rgba(13, 8, 4, 0.08) !important;
+}
+
+.course__card-featured-elegant {
+    border-color: rgba(255, 180, 136, 0.08) !important;
+    box-shadow: 
+        0 1px 0 rgba(255, 255, 255, 0.05) inset,
+        0 2px 4px rgba(45, 27, 15, 0.06),
+        0 8px 24px rgba(26, 16, 8, 0.08),
+        0 24px 56px rgba(13, 8, 4, 0.06),
+        0 0 0 1px rgba(255, 160, 120, 0.06) !important;
+}
+
+.course__card-featured-elegant:hover {
+    border-color: rgba(255, 160, 120, 0.18) !important;
+    box-shadow: 
+        0 1px 0 rgba(255, 255, 255, 0.08) inset,
+        0 4px 12px rgba(45, 27, 15, 0.08),
+        0 16px 40px rgba(26, 16, 8, 0.1),
+        0 40px 80px rgba(13, 8, 4, 0.08),
+        0 0 0 1px rgba(255, 160, 120, 0.12) !important;
+}
+
+/* Hero info bar — скляний ефект з подвійною рамкою */
+.hero__info-bar {
+    background: rgba(13, 8, 4, 0.4) !important;
+    border: 1px solid rgba(255, 248, 220, 0.04) !important;
+    box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.03),
+        0 4px 24px rgba(0, 0, 0, 0.2),
+        0 0 0 1px rgba(0, 0, 0, 0.1) !important;
+}
+
+.hero__info-date-badge {
+    background: rgba(255, 140, 66, 0.12) !important;
+    border: 1px solid rgba(255, 140, 66, 0.25) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Hero description — рамка з внутрішнім світлом */
+.hero__description-box {
+    border: 1px solid rgba(255, 180, 136, 0.1) !important;
+    box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.04),
+        0 12px 40px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Sidebar — елегантна вертикальна акцентна смуга */
+.sidebar__link.active {
+    color: #FFF8DC !important;
+}
+
+.sidebar__link.active::before {
+    background: rgba(255, 180, 136, 0.85) !important;
+    height: 1px !important;
+    left: 16px !important;
+    right: 16px !important;
+}
+
+/* Кнопки — глибина через багатошарові тіні */
+.btn-hero-cta,
+.btn-elegant,
+.btn-gold {
+    box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.1),
+        0 4px 16px rgba(255, 99, 71, 0.25),
+        0 8px 32px rgba(26, 16, 8, 0.2) !important;
+}
+
+.btn-hero-cta:hover,
+.btn-elegant:hover,
+.btn-gold:hover {
+    box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.08),
+        0 6px 24px rgba(255, 99, 71, 0.3),
+        0 12px 40px rgba(26, 16, 8, 0.25) !important;
+}
+
+/* Форми — подвійна рамка при фокусі */
+.booking__form input,
+.booking__form textarea {
+    background: rgba(255, 248, 220, 0.02) !important;
+    border: 1px solid rgba(255, 248, 220, 0.06) !important;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+.booking__form input:focus,
+.booking__form textarea:focus {
+    border-color: rgba(255, 160, 120, 0.3) !important;
+    box-shadow: 
+        inset 0 1px 2px rgba(0, 0, 0, 0.02),
+        0 0 0 1px rgba(255, 140, 66, 0.2),
+        inset 0 0 0 1px rgba(255, 140, 66, 0.08) !important;
+}
+
+/* Footer — подвійна роздільна лінія */
+.footer {
+    border-top: 1px solid rgba(255, 248, 220, 0.04) !important;
+    box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.08) !important;
+}
+
+.footer__social a {
+    background: rgba(255, 248, 220, 0.03) !important;
+    border: 1px solid rgba(255, 180, 136, 0.15) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+}
+
+.footer__social a:hover {
+    background: rgba(255, 140, 66, 0.1) !important;
+    border-color: rgba(255, 160, 120, 0.35) !important;
+    box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 2px 8px rgba(255, 99, 71, 0.15) !important;
+}
+
+/* Gallery — рамка з внутрішнім світлом */
+.gallery__card-frame {
+    border: 1px solid rgba(255, 248, 220, 0.05) !important;
+    box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.03),
+        0 2px 8px rgba(26, 16, 8, 0.06),
+        0 12px 32px rgba(13, 8, 4, 0.08) !important;
+}
+
+.gallery__card--premium:hover .gallery__card-frame {
+    border-color: rgba(255, 180, 136, 0.15) !important;
+    box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 4px 16px rgba(26, 16, 8, 0.1),
+        0 20px 48px rgba(13, 8, 4, 0.12) !important;
+}
+
+/* Company stats — картки з теплим відтінком тіні */
+.company__stat {
+    background: rgba(255, 248, 220, 0.02) !important;
+    border: 1px solid rgba(255, 248, 220, 0.04) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02) !important;
+}
+
+.company__stat:hover {
+    background: rgba(255, 248, 220, 0.04) !important;
+    border-color: rgba(255, 160, 120, 0.12) !important;
+    box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.04),
+        0 4px 16px rgba(26, 16, 8, 0.06) !important;
+}
+
+/* Testimonial cards — елегантна глибина */
+.testimonial__card {
+    border: 1px solid rgba(255, 248, 220, 0.04) !important;
+    box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.03),
+        0 4px 20px rgba(26, 16, 8, 0.06),
+        0 16px 40px rgba(13, 8, 4, 0.05) !important;
+}
+
+.testimonial__card:hover,
+.testimonial__card.active {
+    border-color: rgba(255, 180, 136, 0.1) !important;
+    box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.04),
+        0 8px 28px rgba(26, 16, 8, 0.08),
+        0 24px 56px rgba(13, 8, 4, 0.06) !important;
+}
+
+/* Section header — подвійна декоративна лінія */
+.company__header-line,
+.course-description__header-line {
+    position: relative !important;
+    height: 8px !important;
+    max-width: 64px !important;
+    margin-top: 28px !important;
+    border: none !important;
+}
+
+.company__header-line::before,
+.course-description__header-line::before {
+    content: '' !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: 1px !important;
+    background: rgba(255, 140, 66, 0.55) !important;
+}
+
+.company__header-line::after,
+.course-description__header-line::after {
+    content: '' !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 5px !important;
+    width: 75% !important;
+    height: 1px !important;
+    background: rgba(255, 140, 66, 0.35) !important;
+}
+
+#gallery .section__title::after,
+#testimonials .section__title::after,
+#booking .section__title::after {
+    height: 1px !important;
+    width: 56px !important;
+    background: rgba(255, 140, 66, 0.45) !important;
+    margin-top: 24px !important;
+}
+
+/* Mobile header */
+.mobile-header {
+    background: rgba(13, 8, 4, 0.92) !important;
+    border-bottom: 1px solid rgba(255, 248, 220, 0.03) !important;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.02) !important;
+}
+
+/* Scroll progress — мʼякий теплий блиск */
+.scroll-progress {
+    box-shadow: 
+        0 0 12px rgba(255, 140, 66, 0.2),
+        0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Hero name badge — рефайнований */
+.hero__name-badge {
+    letter-spacing: 0.24em !important;
+    font-size: 8px !important;
+    padding: 6px 14px !important;
+    border: 1px solid rgba(255, 160, 120, 0.3) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Booking contact items */
+.booking__contact-item {
+    background: rgba(255, 248, 220, 0.02) !important;
+    border: 1px solid rgba(255, 248, 220, 0.05) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02) !important;
+}
+
+.booking__contact-item:hover {
+    background: rgba(255, 248, 220, 0.04) !important;
+    border-color: rgba(255, 160, 120, 0.12) !important;
+}

@@ -1,0 +1,1021 @@
+/* ===== BLOCK DESIGN — помітні блоки, складні рішення ===== */
+/* Фото-фони залишаються. Змінюємо лише структуру та обрамлення контенту. */
+
+/* === MOBILE MENU — покращений дизайн === */
+.mobile-menu__backdrop {
+    display: none;
+}
+
+@media (max-width: 1024px) {
+    .mobile-menu__backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    
+    .mobile-menu__backdrop.active {
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    .mobile-header {
+        background: rgba(13, 8, 4, 0.96) !important;
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+        border-bottom: 1px solid rgba(255, 180, 136, 0.1) !important;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2) !important;
+        padding: 16px 20px !important;
+    }
+    
+    .mobile-header__logo {
+        gap: 12px !important;
+    }
+    
+    .mobile-header__logo i {
+        font-size: 26px !important;
+        color: #FF8C42 !important;
+    }
+    
+    .mobile-header__logo span {
+        font-family: 'Cormorant Garamond', serif !important;
+        font-size: 18px !important;
+        font-weight: 600 !important;
+        color: #FFF8DC !important;
+    }
+    
+    .mobile-menu-toggle {
+        width: 44px !important;
+        height: 44px !important;
+        border-radius: 10px !important;
+        background: rgba(255, 140, 66, 0.08) !important;
+        -webkit-tap-highlight-color: transparent !important;
+    }
+    
+    .mobile-menu-toggle span {
+        background: #FF8C42 !important;
+        height: 2.5px !important;
+        border-radius: 2px !important;
+    }
+    
+    .mobile-menu {
+        background: linear-gradient(180deg, rgba(26, 16, 8, 0.98) 0%, rgba(13, 8, 4, 0.99) 100%) !important;
+        backdrop-filter: blur(24px) !important;
+        -webkit-backdrop-filter: blur(24px) !important;
+        border-left: 1px solid rgba(255, 180, 136, 0.08) !important;
+        box-shadow: -8px 0 40px rgba(0, 0, 0, 0.4) !important;
+        padding: 72px 24px 32px !important;
+    }
+    
+    .mobile-menu__close {
+        top: 16px !important;
+        right: 16px !important;
+        width: 44px !important;
+        height: 44px !important;
+        background: rgba(255, 140, 66, 0.12) !important;
+        border: 1px solid rgba(255, 160, 120, 0.2) !important;
+        border-radius: 12px !important;
+        color: #FF8C42 !important;
+        font-size: 18px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        -webkit-tap-highlight-color: transparent !important;
+    }
+    
+    .mobile-menu__close:hover {
+        background: rgba(255, 140, 66, 0.2) !important;
+    }
+    
+    .mobile-menu__nav {
+        gap: 6px !important;
+        margin-bottom: 32px !important;
+    }
+    
+    .mobile-menu__link {
+        display: flex !important;
+        align-items: center !important;
+        gap: 14px !important;
+        padding: 14px 18px !important;
+        border-radius: 12px !important;
+        color: rgba(255, 248, 220, 0.95) !important;
+        font-size: 15px !important;
+        font-weight: 500 !important;
+        border: 1px solid transparent !important;
+        transition: all 0.25s ease !important;
+    }
+    
+    .mobile-menu__link i {
+        width: 20px !important;
+        text-align: center !important;
+        font-size: 15px !important;
+        color: rgba(255, 160, 120, 0.7) !important;
+    }
+    
+    .mobile-menu__link:hover,
+    .mobile-menu__link:active {
+        background: rgba(255, 140, 66, 0.12) !important;
+        color: #FFF8DC !important;
+        border-color: rgba(255, 180, 136, 0.15) !important;
+    }
+    
+    .mobile-menu__link:hover i {
+        color: #FF8C42 !important;
+    }
+    
+    .mobile-menu__contact {
+        padding-top: 24px !important;
+        border-top: 1px solid rgba(255, 248, 220, 0.08) !important;
+        gap: 12px !important;
+    }
+    
+    .mobile-menu__contact a {
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        color: #FFB088 !important;
+        font-size: 14px !important;
+        padding: 10px 0 !important;
+    }
+    
+    .mobile-menu__contact a i {
+        width: 18px !important;
+        text-align: center !important;
+        opacity: 0.9 !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .mobile-header {
+        padding: 14px 16px !important;
+    }
+    
+    .mobile-header__logo i {
+        font-size: 24px !important;
+    }
+    
+    .mobile-header__logo span {
+        font-size: 16px !important;
+    }
+    
+    .mobile-menu {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 64px 20px 28px !important;
+    }
+    
+    .mobile-menu__close {
+        top: 14px !important;
+        right: 14px !important;
+        width: 40px !important;
+        height: 40px !important;
+    }
+    
+    .mobile-menu__link {
+        padding: 14px 16px !important;
+        font-size: 15px !important;
+    }
+    
+    .mobile-menu__link i {
+        font-size: 14px !important;
+    }
+}
+
+/* === БАЗОВИЙ БЛОК — контейнер секцій === */
+.section .container {
+    position: relative !important;
+}
+
+/* Роздільник між секціями — тонка градієнтна лінія */
+.section + .section {
+    position: relative !important;
+}
+
+.section + .section::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: min(92%, 1200px) !important;
+    height: 1px !important;
+    background: linear-gradient(90deg, transparent, rgba(255, 180, 136, 0.12), transparent) !important;
+}
+
+.hero.section + .section::before {
+    display: none !important;
+}
+
+/* === 1. COMPANY — редакційний блок з акцентною смугою === */
+.company__text {
+    position: relative !important;
+    padding-left: 36px !important;
+}
+
+.company__text::before {
+    content: '' !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: 3px !important;
+    background: linear-gradient(180deg, rgba(255, 180, 136, 0.5), rgba(255, 140, 66, 0.35), rgba(255, 160, 120, 0.45)) !important;
+    box-shadow: 2px 0 16px rgba(255, 140, 66, 0.2), 0 0 24px rgba(255, 127, 80, 0.08) !important;
+    border-radius: 2px !important;
+}
+
+.company__text::after {
+    content: '' !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 36px !important;
+    height: 100% !important;
+    background: linear-gradient(90deg, rgba(255, 140, 66, 0.08), transparent) !important;
+    pointer-events: none !important;
+}
+
+/* Company stats — зміщений ряд + преміум обрамлення */
+.company__stats {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 16px !important;
+}
+
+.company__stat {
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.company__stat::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    border: 1px solid rgba(255, 180, 136, 0.12) !important;
+    border-radius: inherit !important;
+    pointer-events: none !important;
+}
+
+.company__stat::after {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 3px !important;
+    height: 100% !important;
+    background: linear-gradient(180deg, rgba(255, 160, 120, 0.4), transparent) !important;
+    border-radius: 2px 0 0 2px !important;
+    opacity: 0 !important;
+    transition: opacity 0.35s ease !important;
+    pointer-events: none !important;
+}
+
+.company__stat:hover::after {
+    opacity: 1 !important;
+}
+
+.company__stat:nth-child(1) { transform: translateY(0) !important; }
+.company__stat:nth-child(2) { transform: translateY(12px) !important; }
+.company__stat:nth-child(3) { transform: translateY(4px) !important; }
+
+/* Company gift — блок з загнутим кутом + внутрішня лінія */
+.company__gift {
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.company__gift::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    border: 1px solid rgba(255, 180, 136, 0.1) !important;
+    border-radius: inherit !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+    pointer-events: none !important;
+}
+
+.company__gift::after {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    border-style: solid !important;
+    border-width: 52px 52px 0 0 !important;
+    border-color: rgba(26, 16, 8, 0.25) transparent transparent transparent !important;
+    box-shadow: -2px 2px 8px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* === 2. GALLERY — фото-фон + покращений блок фотографій === */
+/* Фото-фон секції */
+#gallery.gallery--photo {
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.gallery__photo-bg {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+}
+
+/* Фон на всю площину */
+.gallery__photo-img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+}
+
+.gallery__photo-overlay {
+    position: absolute !important;
+    inset: 0 !important;
+    background: linear-gradient(180deg, rgba(26, 18, 11, 0.7) 0%, rgba(45, 27, 15, 0.8) 50%, rgba(26, 18, 11, 0.9) 100%) !important;
+    z-index: 1 !important;
+}
+
+.gallery__photo-gradient {
+    position: absolute !important;
+    inset: 0 !important;
+    background: 
+        radial-gradient(ellipse 80% 50% at 50% 20%, rgba(255, 140, 66, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 80% 90%, rgba(255, 127, 80, 0.04) 0%, transparent 45%) !important;
+    z-index: 2 !important;
+    pointer-events: none !important;
+}
+
+#gallery.gallery--photo .container {
+    position: relative !important;
+    z-index: 3 !important;
+}
+
+/* Сітка фотографій — рамки між фото + віньєтка */
+.gallery__card-photos {
+    border-radius: 6px !important;
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.15) !important;
+}
+
+.gallery__photo {
+    position: relative !important;
+}
+
+.gallery__photo::after {
+    content: '' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: radial-gradient(ellipse 80% 80% at 50% 50%, transparent 60%, rgba(0, 0, 0, 0.15) 100%) !important;
+    pointer-events: none !important;
+}
+
+.gallery__photo img {
+    border-radius: 2px !important;
+}
+
+.gallery__card-frame {
+    background: linear-gradient(160deg, rgba(255, 248, 220, 0.06) 0%, rgba(255, 127, 80, 0.04) 100%) !important;
+    border: 1px solid rgba(255, 180, 136, 0.15) !important;
+    box-shadow: 
+        0 4px 20px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+.gallery__card--premium:hover .gallery__card-frame {
+    border-color: rgba(255, 180, 136, 0.3) !important;
+    box-shadow: 
+        0 20px 48px rgba(0, 0, 0, 0.28),
+        0 0 0 1px rgba(255, 160, 120, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Overlay та кнопка перегляду */
+.gallery__card-frame .gallery__overlay {
+    background: linear-gradient(180deg, transparent 0%, rgba(26, 16, 8, 0.2) 35%, rgba(13, 8, 4, 0.9) 100%) !important;
+}
+
+.gallery__card-frame .gallery__view {
+    background: rgba(255, 127, 80, 0.25) !important;
+    border: 1px solid rgba(255, 180, 136, 0.5) !important;
+    box-shadow: 
+        0 4px 16px rgba(255, 99, 71, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+}
+
+.gallery__card-frame .gallery__view:hover {
+    background: rgba(255, 127, 80, 0.45) !important;
+    box-shadow: 
+        0 6px 24px rgba(255, 99, 71, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Інфо-блок — рамка та акцент */
+.gallery__card--premium .gallery__info {
+    padding: 24px 16px 0 !important;
+    margin-top: 4px !important;
+    border-top: 1px solid rgba(255, 248, 220, 0.06) !important;
+}
+
+.gallery__info-badge {
+    background: linear-gradient(135deg, rgba(255, 140, 66, 0.15), rgba(255, 127, 80, 0.1)) !important;
+    border: 1px solid rgba(255, 160, 120, 0.25) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Шахова зміщення + подвійна рамка */
+.gallery__grid--premium {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    align-items: center !important;
+}
+
+/* 2 блоки — Фотографії з учнями зліва, Роботи справа */
+.gallery__grid--two {
+    display: grid !important;
+    grid-template-columns: 1.05fr 1fr !important;
+    gap: clamp(24px, 4vw, 40px) !important;
+    align-items: stretch !important;
+    max-width: 1000px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.gallery--two-cards .gallery__card--students {
+    transform: translateY(-12px) !important;
+}
+
+.gallery--two-cards .gallery__card--works {
+    transform: translateY(12px) !important;
+}
+
+.gallery__card--premium:nth-child(1) {
+    transform: translateY(-16px) !important;
+}
+
+.gallery__card--premium:nth-child(2) {
+    transform: translateY(20px) !important;
+}
+
+.gallery__card--premium:nth-child(3) {
+    transform: translateY(-8px) !important;
+}
+
+/* Gallery card — подвійна декоративна рамка + внутрішнє світло */
+.gallery__card--premium {
+    position: relative !important;
+}
+
+.gallery__card--premium::before {
+    content: '' !important;
+    position: absolute !important;
+    top: -10px !important;
+    left: -10px !important;
+    right: -10px !important;
+    bottom: -10px !important;
+    border: 1px solid rgba(255, 180, 136, 0.12) !important;
+    border-radius: 28px !important;
+    box-shadow: 0 0 0 1px rgba(255, 248, 220, 0.04) !important;
+    pointer-events: none !important;
+}
+
+.gallery__card--premium::after {
+    content: '' !important;
+    position: absolute !important;
+    top: -5px !important;
+    left: -5px !important;
+    right: -5px !important;
+    bottom: -5px !important;
+    border: 1px solid rgba(255, 160, 120, 0.08) !important;
+    border-radius: 26px !important;
+    pointer-events: none !important;
+}
+
+.gallery--two-cards .gallery__card--premium:hover::before {
+    border-color: rgba(255, 127, 80, 0.3) !important;
+    box-shadow: 0 0 40px rgba(255, 140, 66, 0.15), 0 0 0 1px rgba(255, 248, 220, 0.08) !important;
+}
+
+/* Gallery info — акцентна смуга над заголовком */
+.gallery__card--premium .gallery__info {
+    position: relative !important;
+}
+
+.gallery__card--premium .gallery__info::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 32px !important;
+    height: 2px !important;
+    background: linear-gradient(90deg, transparent, rgba(255, 160, 120, 0.55), transparent) !important;
+}
+
+/* === 3. TESTIMONIALS — картка з великою лапкою + обгортка блоку === */
+.testimonials__carousel-wrapper {
+    position: relative !important;
+    padding: clamp(32px, 4vw, 48px) clamp(24px, 3vw, 40px) !important;
+    background: rgba(13, 8, 4, 0.15) !important;
+    border: 1px solid rgba(255, 248, 220, 0.05) !important;
+    box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.02),
+        0 4px 24px rgba(0, 0, 0, 0.12) !important;
+}
+
+.testimonials__carousel-wrapper::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 24px !important;
+    right: 24px !important;
+    height: 1px !important;
+    background: linear-gradient(90deg, transparent, rgba(255, 160, 120, 0.25), transparent) !important;
+}
+
+.testimonial__card {
+    position: relative !important;
+    padding-left: 52px !important;
+    padding-bottom: 32px !important;
+}
+
+.testimonial__card::before {
+    content: '"' !important;
+    position: absolute !important;
+    left: 10px !important;
+    top: 16px !important;
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 80px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    color: rgba(255, 160, 120, 0.22) !important;
+    text-shadow: 0 2px 20px rgba(255, 140, 66, 0.1) !important;
+}
+
+.testimonial__card::after {
+    content: '' !important;
+    position: absolute !important;
+    left: 52px !important;
+    right: 24px !important;
+    bottom: 0 !important;
+    height: 1px !important;
+    background: linear-gradient(90deg, rgba(255, 160, 120, 0.5), transparent) !important;
+    pointer-events: none !important;
+}
+
+.testimonial__card .testimonial__text {
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+.testimonial__card .testimonial__author {
+    margin-top: 20px !important;
+    padding-top: 20px !important;
+    border-top: 1px solid rgba(255, 248, 220, 0.06) !important;
+}
+
+/* === 4. COURSES — блок сітки + подвійна акцентна смуга === */
+.courses__grid-five {
+    display: grid !important;
+    align-items: stretch !important;
+    position: relative !important;
+}
+
+.courses__grid-five::before {
+    content: '' !important;
+    position: absolute !important;
+    top: -24px !important;
+    left: 0 !important;
+    width: 64px !important;
+    height: 2px !important;
+    background: linear-gradient(90deg, rgba(255, 160, 120, 0.4), transparent) !important;
+}
+
+.courses__grid-five .course__card:nth-child(1),
+.courses__grid-five .course__card:nth-child(3),
+.courses__grid-five .course__card:nth-child(5) {
+    margin-top: 0 !important;
+}
+
+.courses__grid-five .course__card:nth-child(2),
+.courses__grid-five .course__card:nth-child(4) {
+    margin-top: 24px !important;
+}
+
+.course__card-featured-elegant {
+    margin-top: -12px !important;
+    z-index: 2 !important;
+}
+
+/* Course card — подвійна акцентна смуга зліва */
+.course__card {
+    position: relative !important;
+}
+
+.course__card::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 4px !important;
+    height: 45% !important;
+    background: linear-gradient(180deg, rgba(255, 180, 136, 0.55), rgba(255, 160, 120, 0.2), transparent) !important;
+    border-radius: 2px 0 0 2px !important;
+    box-shadow: 1px 0 12px rgba(255, 140, 66, 0.12) !important;
+    pointer-events: none !important;
+}
+
+.course__card::after {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 1px !important;
+    background: linear-gradient(90deg, rgba(255, 160, 120, 0.25), transparent 60%) !important;
+    pointer-events: none !important;
+}
+
+.course__card-featured-elegant::before {
+    height: 65% !important;
+    background: linear-gradient(180deg, rgba(255, 200, 160, 0.6), rgba(255, 160, 120, 0.3), transparent) !important;
+    box-shadow: 1px 0 16px rgba(255, 140, 66, 0.18) !important;
+}
+
+/* === 5. BOOKING — розділений блок з акцентами + кути форми === */
+.booking__wrapper {
+    display: grid !important;
+    grid-template-columns: 0.45fr 0.55fr !important;
+    gap: clamp(48px, 6vw, 80px) !important;
+    align-items: start !important;
+}
+
+.booking__content {
+    position: relative !important;
+    padding-left: 32px !important;
+}
+
+.booking__content::before {
+    content: '' !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: 3px !important;
+    background: linear-gradient(180deg, rgba(255, 180, 136, 0.45), rgba(255, 140, 66, 0.3), rgba(255, 160, 120, 0.4)) !important;
+    box-shadow: 2px 0 12px rgba(255, 140, 66, 0.12) !important;
+    border-radius: 2px !important;
+}
+
+.booking__form-wrapper {
+    position: relative !important;
+    padding: 44px !important;
+    background: rgba(13, 8, 4, 0.3) !important;
+    border: 1px solid rgba(255, 248, 220, 0.07) !important;
+    box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.04),
+        0 0 0 1px rgba(0, 0, 0, 0.08),
+        0 12px 40px rgba(0, 0, 0, 0.2) !important;
+}
+
+.booking__form-wrapper::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 3px !important;
+    background: linear-gradient(90deg, transparent 15%, rgba(255, 160, 120, 0.5), transparent 85%) !important;
+}
+
+.booking__form-wrapper::after {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    border-style: solid !important;
+    border-width: 0 36px 36px 0 !important;
+    border-color: transparent rgba(255, 248, 220, 0.04) transparent transparent !important;
+}
+
+/* === 6. COURSE-DESCRIPTION — bento-блок з акцентною смугою === */
+.course-description__bento {
+    position: relative !important;
+}
+
+.course-description__bento::before {
+    content: '' !important;
+    position: absolute !important;
+    top: -20px !important;
+    left: 0 !important;
+    width: 48px !important;
+    height: 2px !important;
+    background: linear-gradient(90deg, rgba(255, 160, 120, 0.45), transparent) !important;
+}
+
+#course-description .program__card--standard .program__card-inner {
+    position: relative !important;
+}
+
+#course-description .program__card--standard .program__card-inner::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 4px !important;
+    height: 50% !important;
+    background: linear-gradient(180deg, rgba(255, 160, 120, 0.4), transparent) !important;
+    border-radius: 2px 0 0 2px !important;
+    pointer-events: none !important;
+}
+
+/* Section header — по центру + акцентна лінія */
+.section__header {
+    position: relative !important;
+    padding-bottom: 4px !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    max-width: min(920px, 92vw) !important;
+}
+
+.section__header::after {
+    content: '' !important;
+    position: absolute !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    bottom: -12px !important;
+    width: 56px !important;
+    height: 2px !important;
+    background: linear-gradient(90deg, transparent, rgba(255, 160, 120, 0.55), transparent) !important;
+}
+
+.section__label {
+    display: inline-block !important;
+    padding-left: 0 !important;
+}
+
+.section__label::before {
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+}
+
+.section__label::after {
+    left: 50% !important;
+    top: calc(50% + 5px) !important;
+    transform: translateX(-50%) !important;
+}
+
+.section__title {
+    text-align: center !important;
+}
+
+/* Декоративні лінії під заголовками — по центру */
+.company__header-line,
+.course-description__header-line {
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Booking — заголовок в лівій колонці по центру */
+.booking__content {
+    text-align: center !important;
+}
+
+
+/* === Responsive === */
+@media (max-width: 900px) {
+    .gallery__grid--premium,
+    .gallery__grid--two {
+        grid-template-columns: 1fr !important;
+        gap: 28px !important;
+        max-width: 420px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+    
+    .gallery__grid--two {
+        max-width: 440px !important;
+    }
+    
+    .gallery__card--premium:nth-child(1),
+    .gallery__card--premium:nth-child(2),
+    .gallery__card--premium:nth-child(3),
+    .gallery--two-cards .gallery__card--students,
+    .gallery--two-cards .gallery__card--works {
+        transform: none !important;
+    }
+    
+    .gallery__photo::after {
+        background: radial-gradient(ellipse 90% 90% at 50% 50%, transparent 70%, rgba(0, 0, 0, 0.1) 100%) !important;
+    }
+    
+    .courses__grid-five .course__card:nth-child(2),
+    .courses__grid-five .course__card:nth-child(4) {
+        margin-top: 0 !important;
+    }
+    
+    .course__card-featured-elegant {
+        margin-top: 0 !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .company__text {
+        padding-left: 24px !important;
+    }
+    
+    .company__text::before {
+        width: 2px !important;
+    }
+    
+    .company__stat:nth-child(1),
+    .company__stat:nth-child(2),
+    .company__stat:nth-child(3) {
+        transform: none !important;
+    }
+    
+    .testimonial__card {
+        padding-left: 36px !important;
+        padding-bottom: 24px !important;
+    }
+    
+    .testimonial__card::before {
+        font-size: 48px !important;
+        left: 8px !important;
+    }
+    
+    .testimonial__card::after {
+        left: 36px !important;
+    }
+    
+    .testimonials__carousel-wrapper {
+        padding: 24px 16px !important;
+    }
+    
+    .testimonials__carousel-wrapper::before {
+        left: 16px !important;
+        right: 16px !important;
+    }
+    
+    .booking__wrapper {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .booking__content::before {
+        display: none !important;
+    }
+    
+    .booking__content {
+        padding-left: 0 !important;
+    }
+    
+    /* Gallery — мобільна оптимізація */
+    #gallery.section {
+        padding-top: clamp(48px, 10vw, 64px) !important;
+        padding-bottom: clamp(48px, 10vw, 64px) !important;
+    }
+    
+    .gallery__card-frame--clickable {
+        -webkit-tap-highlight-color: transparent !important;
+        touch-action: manipulation !important;
+    }
+    
+    #gallery .section__header {
+        margin-bottom: clamp(28px, 6vw, 40px) !important;
+    }
+    
+    .gallery__grid--premium,
+    .gallery__grid--two {
+        grid-template-columns: 1fr !important;
+        gap: clamp(20px, 5vw, 28px) !important;
+        max-width: 100% !important;
+        padding: 0 clamp(12px, 4vw, 20px) !important;
+    }
+    
+    .gallery__grid--two {
+        max-width: 100% !important;
+    }
+    
+    .gallery__card-frame {
+        padding: 10px !important;
+    }
+    
+    .gallery__card-photos {
+        gap: 6px !important;
+        aspect-ratio: 4 / 3 !important;
+        box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.12) !important;
+    }
+    
+    .gallery__card--premium::before {
+        top: -4px !important;
+        left: -4px !important;
+        right: -4px !important;
+        bottom: -4px !important;
+    }
+    
+    .gallery__card--premium::after {
+        top: -2px !important;
+        left: -2px !important;
+        right: -2px !important;
+        bottom: -2px !important;
+    }
+    
+    .gallery__card-frame .gallery__overlay {
+        inset: 10px !important;
+    }
+    
+    .gallery__card-frame .gallery__view {
+        width: 48px !important;
+        height: 48px !important;
+        min-width: 48px !important;
+        min-height: 48px !important;
+        font-size: 16px !important;
+    }
+    
+    .gallery__card--premium .gallery__info {
+        padding: 16px 8px 0 !important;
+        margin-top: 2px !important;
+    }
+    
+    .gallery__info-badge {
+        width: 36px !important;
+        height: 36px !important;
+        font-size: 14px !important;
+    }
+    
+    .gallery__card--premium .gallery__info::before {
+        width: 24px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    #gallery.section {
+        padding-top: 40px !important;
+        padding-bottom: 40px !important;
+    }
+    
+    #gallery .section__header {
+        margin-bottom: 24px !important;
+    }
+    
+    .gallery__grid--premium,
+    .gallery__grid--two {
+        gap: 20px !important;
+        padding: 0 12px !important;
+    }
+    
+    .gallery__card-frame {
+        padding: 8px !important;
+    }
+    
+    .gallery__card-photos {
+        gap: 4px !important;
+    }
+    
+    .gallery__card-decor {
+        width: 16px !important;
+        height: 16px !important;
+    }
+    
+    .gallery__card-decor--tl {
+        top: 6px !important;
+        left: 6px !important;
+    }
+    
+    .gallery__card-decor--br {
+        bottom: 6px !important;
+        right: 6px !important;
+    }
+    
+    .gallery__card-frame .gallery__view {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        min-height: 44px !important;
+    }
+    
+    .gallery__card--premium .gallery__info {
+        padding: 14px 4px 0 !important;
+    }
+    
+    .gallery__info-badge {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 12px !important;
+    }
+}

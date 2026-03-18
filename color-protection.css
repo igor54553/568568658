@@ -1,0 +1,35 @@
+﻿/* ===== COLOR PROTECTION — safe anti-auto-dark layer ===== */
+:root,
+html {
+    color-scheme: only light !important;
+}
+
+html,
+body,
+body * {
+    forced-color-adjust: none !important;
+    -webkit-forced-color-adjust: none !important;
+    -moz-forced-color-adjust: none !important;
+    -ms-high-contrast-adjust: none !important;
+}
+
+html {
+    -webkit-text-size-adjust: 100% !important;
+    text-size-adjust: 100% !important;
+}
+
+@media (prefers-color-scheme: dark), (prefers-color-scheme: light) {
+    :root,
+    html {
+        color-scheme: only light !important;
+    }
+
+    html,
+    body,
+    body * {
+        forced-color-adjust: none !important;
+        -webkit-forced-color-adjust: none !important;
+        -moz-forced-color-adjust: none !important;
+        -ms-high-contrast-adjust: none !important;
+    }
+}

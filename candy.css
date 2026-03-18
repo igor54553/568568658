@@ -1,0 +1,1358 @@
+/* ===== ЦУКЕРОЧКА: ПРЕМІУМ ДИЗАЙН-СИСТЕМА ===== */
+/* WOW-ефект — щоб очі відпали ✨ */
+
+/* === 0. ROOT ДОПОВНЕННЯ — цукеркова палітра === */
+:root {
+    --candy-glow: 0 0 40px rgba(255, 127, 80, 0.2);
+    --candy-glow-strong: 0 0 60px rgba(255, 127, 80, 0.35);
+    --candy-border: rgba(255, 248, 220, 0.06);
+    --candy-accent: rgba(255, 160, 122, 0.95);
+    --candy-shadow-card: 0 24px 64px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 127, 80, 0.08);
+    --candy-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --candy-text: #FFFEF5;
+    --candy-cream: rgba(255, 254, 245, 0.92);
+    /* Luxury / Premium */
+    --luxury-gold: linear-gradient(135deg, #FFE4B5 0%, #FF7F50 25%, #FFD700 50%, #FF8C42 75%, #FFA07A 100%);
+    --luxury-glow: 0 0 80px rgba(255, 127, 80, 0.15), 0 0 40px rgba(255, 140, 66, 0.1);
+    --luxury-glow-strong: 0 0 100px rgba(255, 127, 80, 0.25), 0 0 60px rgba(255, 140, 66, 0.15);
+}
+
+/* === 1. ПЛАВНІСТЬ І МІКРО-АНІМАЦІЇ === */
+a, button, .btn, .course__card, .program__card, .testimonial__card,
+.booking__contact-item, .sidebar__link, .footer__social a,
+.course__card-elegant, .course__card-featured-elegant, .course__card-vip,
+.footer__col ul li a, .mobile-menu__link {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* === 2. SCROLL PROGRESS — градієнтний блиск === */
+.scroll-progress {
+    height: 5px !important;
+    background: linear-gradient(90deg, #FF7F50, #FF8C42, #FFA07A, #FF8C42, #FF7F50) !important;
+    background-size: 300% 100% !important;
+    box-shadow: 0 0 28px rgba(255, 127, 80, 0.65), 0 0 56px rgba(255, 140, 66, 0.35) !important;
+    z-index: 9999 !important;
+    animation: progressShine 3.5s ease-in-out infinite !important;
+}
+@keyframes progressShine {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* === 3. SECTION LABELS — цукеркові бейджі === */
+.section__label {
+    background: linear-gradient(135deg, rgba(255, 127, 80, 0.38) 0%, rgba(255, 140, 66, 0.2) 100%) !important;
+    border: 1px solid rgba(255, 127, 80, 0.45) !important;
+    box-shadow: 
+        0 4px 28px rgba(255, 127, 80, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+    letter-spacing: 2.5px !important;
+    color: var(--candy-text) !important;
+}
+
+/* === 4. ACCENT TEXT — градієнтний золото-персик === */
+.section__title .accent-text,
+.accent-text {
+    background: linear-gradient(135deg, #FFC4A0 0%, #FF7F50 35%, #FF8C42 65%, #FFA07A 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    filter: drop-shadow(0 0 20px rgba(255, 127, 80, 0.45)) drop-shadow(0 2px 4px rgba(0,0,0,0.2)) !important;
+}
+
+/* === 5. КАРТКИ КУРСІВ — hover магія === */
+.course__card-elegant:hover,
+.course__card-featured-elegant:hover,
+.course__card-vip:hover {
+    transform: translateY(-14px) scale(1.02) !important;
+    box-shadow: 
+        0 36px 88px rgba(0, 0, 0, 0.52),
+        0 0 90px rgba(255, 127, 80, 0.22),
+        0 0 0 1px rgba(255, 127, 80, 0.35) !important;
+}
+
+.course__card-featured-elegant:hover {
+    box-shadow: 
+        0 40px 100px rgba(0, 0, 0, 0.52),
+        0 0 110px rgba(255, 127, 80, 0.28),
+        0 0 0 2px rgba(255, 127, 80, 0.45) !important;
+}
+
+.course__card-vip:hover {
+    box-shadow: 
+        0 40px 100px rgba(0, 0, 0, 0.52),
+        0 0 100px rgba(255, 140, 66, 0.25),
+        0 0 0 2px rgba(255, 140, 66, 0.4) !important;
+}
+
+/* === 6. BENTO / PROGRAM CARDS === */
+.program__card {
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.program__card:hover {
+    transform: translateY(-10px) scale(1.02) !important;
+    box-shadow: 
+        0 28px 64px rgba(0, 0, 0, 0.45),
+        0 0 60px rgba(255, 127, 80, 0.15) !important;
+}
+
+/* === 7. ВІДГУКИ — елегантна карусель === */
+.testimonial__card {
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.testimonial__card:hover,
+.testimonial__card.active {
+    transform: translateY(-8px) scale(1.01) !important;
+    box-shadow: 
+        0 28px 64px rgba(0, 0, 0, 0.4),
+        0 0 50px rgba(255, 127, 80, 0.12) !important;
+}
+
+/* === 8. SIDEBAR — активний стан === */
+.sidebar__link.active {
+    box-shadow: inset 4px 0 0 #FF7F50, 0 0 28px rgba(255, 127, 80, 0.2) !important;
+    background: rgba(255, 127, 80, 0.08) !important;
+}
+
+/* === 9. СОЦМЕРЕЖІ — bounce === */
+.footer__social a:hover,
+.sidebar__social a:hover {
+    transform: translateY(-6px) scale(1.25) !important;
+    color: #FFA07A !important;
+}
+
+/* === 10. КНОПКИ — преміум hover === */
+.btn-elegant:hover,
+.btn-gold:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 20px 50px rgba(255, 127, 80, 0.55) !important;
+}
+.btn-hero-cta:hover {
+    transform: translateY(-6px) scale(1.02) !important;
+    box-shadow: 0 24px 60px rgba(255, 127, 80, 0.6) !important;
+}
+
+/* === 11. COMPANY GIFT === */
+.company__gift {
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.company__gift:hover {
+    transform: translateY(-8px) scale(1.02) !important;
+    box-shadow: 
+        0 24px 64px rgba(0, 0, 0, 0.45),
+        0 0 50px rgba(255, 127, 80, 0.15) !important;
+}
+
+/* === 12. FORM FOCUS — м'який glow === */
+.booking__form input:focus,
+.booking__form textarea:focus,
+.form-input:focus {
+    box-shadow: 0 0 0 2px rgba(255, 127, 80, 0.5), 0 0 28px rgba(255, 127, 80, 0.25) !important;
+    border-color: rgba(255, 127, 80, 0.6) !important;
+}
+
+/* === 13. SECTION TITLES — легкий glow при hover === */
+.section__title {
+    transition: filter 0.4s ease !important;
+}
+
+/* === 14. BOOKING CONTACT === */
+.booking__contact-item:hover {
+    transform: translateX(10px) !important;
+    color: #FFA07A !important;
+}
+.booking__contact-item:hover i {
+    color: #FF7F50 !important;
+    transform: scale(1.1) !important;
+}
+
+/* === 15. TESTIMONIAL NAV === */
+.testimonial__nav-prev:hover,
+.testimonial__nav-next:hover {
+    transform: scale(1.2) !important;
+    color: #FFA07A !important;
+    border-color: rgba(255, 127, 80, 0.6) !important;
+    box-shadow: 0 0 24px rgba(255, 127, 80, 0.3) !important;
+}
+
+/* === 16. FOOTER LINKS === */
+.footer__col ul li a:hover {
+    color: #FFA07A !important;
+    padding-left: 6px !important;
+}
+
+/* === 17. HERO LARGE TEXT === */
+.hero__large-text-inner {
+    text-shadow: 
+        0 2px 6px rgba(0, 0, 0, 0.55),
+        0 0 60px rgba(255, 127, 80, 0.3),
+        0 0 120px rgba(255, 140, 66, 0.15) !important;
+}
+
+/* === 18. PHOTO OVERLAYS — тепліший тон === */
+.course-description__photo-overlay,
+.courses__photo-overlay,
+.testimonials__photo-overlay,
+.booking__photo-overlay {
+    background: linear-gradient(180deg, 
+        rgba(10, 6, 4, 0.35) 0%, 
+        rgba(22, 14, 10, 0.65) 45%, 
+        rgba(38, 24, 16, 0.92) 100%) !important;
+}
+
+/* === 19. MOBILE HEADER — преміум === */
+.mobile-header {
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* === 20. PAYMENT MODAL — елегантність === */
+.payment-modal__content,
+.success-modal__content {
+    box-shadow: 
+        0 48px 140px rgba(0, 0, 0, 0.65),
+        0 0 100px rgba(255, 127, 80, 0.12),
+        0 0 0 1px rgba(255, 248, 220, 0.04) !important;
+    border: 1px solid rgba(255, 248, 220, 0.06) !important;
+}
+.payment-modal__icon,
+.success-modal__icon {
+    box-shadow: 0 0 40px rgba(255, 127, 80, 0.3) !important;
+}
+
+/* === 21. DOTS NAVIGATION === */
+.testimonials__dots .dot {
+    transition: all 0.35s ease !important;
+}
+.testimonials__dots .dot:hover,
+.testimonials__dots .dot.active {
+    transform: scale(1.3) !important;
+    background: #FF7F50 !important;
+    box-shadow: 0 0 16px rgba(255, 127, 80, 0.6) !important;
+}
+
+/* === 22. SMOOTH SCROLL === */
+/* Плавний скрол і scroll-margin — в performance.css (з адаптивними breakpoints) */
+
+/* === 23. IMAGE — якісний рендеринг === */
+img {
+    image-rendering: auto !important;
+    -webkit-backface-visibility: hidden !important;
+    backface-visibility: hidden !important;
+}
+
+/* === 24. FOOTER — верхня лінія === */
+.footer {
+    position: relative !important;
+}
+.footer::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 160px !important;
+    height: 4px !important;
+    background: linear-gradient(90deg, transparent, #FF7F50, #FF8C42, #FFA07A, #FF8C42, transparent) !important;
+    border-radius: 0 0 6px 6px !important;
+    opacity: 0.75 !important;
+    box-shadow: 0 2px 16px rgba(255, 127, 80, 0.35) !important;
+}
+
+/* === 25. COURSE PRICE — акцент === */
+.course__price-elegant .price-new {
+    text-shadow: 0 0 20px rgba(255, 127, 80, 0.3) !important;
+}
+
+/* === 26. FOCUS VISIBLE — доступність === */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #FF7F50 !important;
+    outline-offset: 2px !important;
+}
+
+/* === 27. SELECTION — бренд-колір === */
+::selection {
+    background: rgba(255, 127, 80, 0.35) !important;
+    color: #FFFEF5 !important;
+}
+
+/* === 28. REDUCED MOTION === */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* === 28b. CANDY MOBILE — зберегти красу на планшетах === */
+@media (min-width: 481px) and (max-width: 768px) {
+    .hero__mobile-wrapper,
+    .hero__mobile-schedule-item,
+    .hero__mobile-learn-section,
+    .hero__mobile-target-card {
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+    }
+}
+
+/* ===== ДОДАТКОВО: ЦУКЕРОЧКОВА МАГІЯ ===== */
+
+/* === 29. BODY — цукерковий фоновий glow === */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+        radial-gradient(ellipse 140% 70% at 50% -15%, rgba(255, 127, 80, 0.1) 0%, transparent 48%),
+        radial-gradient(ellipse 100% 50% at 95% 85%, rgba(255, 140, 66, 0.06) 0%, transparent 42%),
+        radial-gradient(ellipse 80% 40% at 5% 65%, rgba(255, 127, 80, 0.05) 0%, transparent 38%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* === 30. SECIONS — плавна поява при скролі === */
+section {
+    opacity: 1;
+    transition: opacity 0.5s var(--candy-ease);
+}
+
+/* === 31. COURSE ICONS — пульс при hover === */
+.course__icon-elegant {
+    transition: transform 0.5s var(--candy-ease), box-shadow 0.5s var(--candy-ease) !important;
+}
+.course__card-elegant:hover .course__icon-elegant,
+.course__card-featured-elegant:hover .course__icon-elegant,
+.course__card-vip:hover .course__icon-elegant {
+    transform: scale(1.08) !important;
+    filter: drop-shadow(0 0 12px rgba(255, 127, 80, 0.4)) !important;
+}
+
+/* === 32. PROGRAM CARDS — внутрішній блик === */
+.program__card-inner {
+    position: relative;
+}
+.program__card-inner::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+    border-radius: inherit;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+/* === 33. TESTIMONIAL STARS — золотий блик === */
+.testimonial__stars i {
+    transition: transform 0.3s var(--candy-ease);
+}
+.testimonial__card:hover .testimonial__stars i:nth-child(1) { transform: scale(1.1) rotate(-5deg); }
+.testimonial__card:hover .testimonial__stars i:nth-child(2) { transform: scale(1.15) rotate(0deg); }
+.testimonial__card:hover .testimonial__stars i:nth-child(3) { transform: scale(1.2) rotate(5deg); }
+.testimonial__card:hover .testimonial__stars i:nth-child(4) { transform: scale(1.15) rotate(0deg); }
+.testimonial__card:hover .testimonial__stars i:nth-child(5) { transform: scale(1.1) rotate(-5deg); }
+
+/* === 34. BOOKING FORM — підняття при фокусі === */
+.booking__form-wrapper {
+    transition: transform 0.5s var(--candy-ease);
+}
+.booking__form .form-group input,
+.booking__form .form-group textarea {
+    transition: transform 0.3s var(--candy-ease), box-shadow 0.3s ease, border-color 0.3s ease !important;
+}
+.booking__form .form-group input:focus,
+.booking__form .form-group textarea:focus {
+    transform: translateY(-2px) !important;
+}
+
+/* === 34b. VIDEO PLACEHOLDER — цукерковий hover === */
+.video-placeholder {
+    transition: all 0.5s var(--candy-ease) !important;
+}
+.video-placeholder:hover {
+    transform: scale(1.02) !important;
+    box-shadow: 0 20px 60px rgba(255, 127, 80, 0.25) !important;
+}
+.video-placeholder:hover i {
+    transform: scale(1.1) !important;
+}
+
+/* === 35. SUBMIT BUTTON — градієнтний shimmer === */
+.btn-gold:hover,
+.btn-gold:focus {
+    background-position: 100% 0 !important;
+}
+
+/* === 36. SIDEBAR — м'якше світло === */
+.sidebar {
+    box-shadow: 4px 0 40px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* === 37. MOBILE MENU — преміум overlay === */
+.mobile-menu.active {
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+}
+
+/* === 38. SCROLL INDICATOR — анімація === */
+.hero__scroll-indicator {
+    animation: scrollBounce 2s ease-in-out infinite;
+}
+@keyframes scrollBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+}
+
+/* === 39. CHECK ICONS — зелений акцент === */
+.course__features li i,
+.program__card-meta i {
+    transition: transform 0.3s var(--candy-ease);
+}
+.course__card:hover .course__features li i,
+.program__card:hover .program__card-meta i {
+    transform: scale(1.15) !important;
+}
+
+/* === 40. OPTIMIZATION — GPU acceleration === */
+.course__card-elegant,
+.program__card,
+.testimonial__card,
+.btn-hero-cta,
+.sidebar__link {
+    will-change: transform;
+}
+@media (hover: none) {
+    .course__card-elegant,
+    .program__card,
+    .testimonial__card,
+    .btn-hero-cta,
+    .sidebar__link {
+        will-change: auto;
+    }
+}
+
+/* === 40b. CONTENT-VISIBILITY — швидший рендеринг === */
+/* content-visibility вимкнено — викликало стрибки скролу при переході між блоками */
+
+
+/* === 41. PAGE LOAD — м'який fade-in (вимкнено для запобігання мерехтінню) === */
+/* .main-content { animation: pageLoad 0.5s var(--candy-ease) both; } */
+
+
+/* === 42. COURSE BADGES — блиск === */
+.course__badge-elegant,
+.course__badge-vip {
+    transition: all 0.4s var(--candy-ease) !important;
+}
+.course__card-elegant:hover .course__badge-elegant,
+.course__card-elegant:hover .course__badge-vip,
+.course__card-featured-elegant:hover .course__badge-elegant,
+.course__card-vip:hover .course__badge-vip {
+    transform: scale(1.05) !important;
+    box-shadow: 0 4px 20px rgba(255, 127, 80, 0.3) !important;
+}
+
+/* === 45. COURSES SECTION — цукеркова сітка === */
+.courses--photo .courses__grid-five {
+    gap: clamp(20px, 3vw, 28px) !important;
+}
+.course__card-elegant,
+.course__card-featured-elegant,
+.course__card-vip {
+    border-radius: 24px !important;
+    overflow: hidden !important;
+}
+
+/* === 46. TESTIMONIALS — тепліший overlay === */
+.testimonials--photo .testimonial__card {
+    background: linear-gradient(165deg, rgba(48, 32, 22, 0.93) 0%, rgba(38, 26, 18, 0.97) 100%) !important;
+    border: 1px solid rgba(255, 248, 220, 0.07) !important;
+    box-shadow: 
+        0 16px 48px rgba(0, 0, 0, 0.35),
+        0 0 0 1px rgba(255, 127, 80, 0.06) !important;
+}
+
+/* === 47. BOOKING — форма як цукерка === */
+.booking__form-wrapper {
+    background: linear-gradient(165deg, rgba(42, 30, 22, 0.9) 0%, rgba(32, 22, 14, 0.95) 100%) !important;
+    border: 1px solid rgba(255, 248, 220, 0.06) !important;
+    box-shadow: 
+        0 24px 64px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(255, 127, 80, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+}
+
+/* === 48. COMPANY SECTION — gift box glow === */
+.company__gift .gift-icon {
+    box-shadow: 0 0 30px rgba(255, 127, 80, 0.25) !important;
+}
+
+/* === 49. SIDEBAR LOGO — warmth === */
+.sidebar__logo i {
+    filter: drop-shadow(0 0 8px rgba(255, 127, 80, 0.3)) !important;
+}
+
+/* === 50. HERO DESCRIPTION BOX === */
+.hero__description-box {
+    border: 1px solid rgba(255, 248, 220, 0.08) !important;
+    box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 8px 32px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* === 51. ANIMATED BG — м'якші частинки === */
+.animated-bg .particle {
+    opacity: 0.4 !important;
+}
+.animated-bg .particle:nth-child(odd) {
+    animation-duration: 20s !important;
+}
+.animated-bg .particle:nth-child(even) {
+    animation-duration: 25s !important;
+}
+
+/* === 52. SECTION HEADER — більше повітря === */
+.section__header {
+    margin-bottom: clamp(48px, 6vw, 72px) !important;
+}
+
+/* === 53. FOOTER LOGO — warmth === */
+.footer__logo i {
+    transition: transform 0.4s var(--candy-ease);
+}
+.footer__brand:hover .footer__logo i {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+/* === 44. PRICE — акцент при hover === */
+.course__card-elegant:hover .price-new,
+.course__card-featured-elegant:hover .price-new,
+.course__card-vip:hover .price-new {
+    color: #FFA07A !important;
+}
+
+/* === 54. PROGRAM CARD SEAL — пульс === */
+.program__card-seal {
+    transition: transform 0.5s var(--candy-ease), filter 0.5s ease !important;
+}
+.program__card:hover .program__card-seal {
+    transform: scale(1.08) rotate(5deg) !important;
+    filter: drop-shadow(0 0 12px rgba(255, 127, 80, 0.4)) !important;
+}
+
+/* === 55. COURSE-DESCRIPTION PHOTO — тепліший тон === */
+.course-description__photo-gradient {
+    background: linear-gradient(180deg, 
+        rgba(8, 5, 3, 0.2) 0%, 
+        rgba(20, 12, 8, 0.5) 40%, 
+        rgba(35, 22, 14, 0.92) 100%) !important;
+}
+
+/* === 56. TESTIMONIAL AVATAR — warmth === */
+.testimonial__avatar {
+    box-shadow: 0 4px 20px rgba(255, 127, 80, 0.2), inset 0 1px 0 rgba(255,255,255,0.1) !important;
+}
+
+/* === 57. BTN ELEGANT — градієнт при hover === */
+.btn-elegant,
+.btn-elegant-featured,
+.btn-elegant-vip {
+    background-size: 200% 100% !important;
+}
+.btn-elegant:hover,
+.btn-elegant-featured:hover,
+.btn-elegant-vip:hover {
+    background-position: 100% 0 !important;
+}
+
+/* === 58. COMPANY BLOCK 2 — FLAT дизайн (без градієнтів) === */
+.company--photo {
+    background: transparent !important;
+    position: relative !important;
+    overflow: hidden !important;
+    padding: clamp(120px, 14vw, 200px) 0 !important;
+}
+.company--photo.section-dark::before {
+    display: none !important;
+}
+.company__photo-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+.company__photo-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+    filter: saturate(0.95) contrast(1.02);
+}
+.company__photo-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(12, 8, 5, 0.92);
+    z-index: 1;
+}
+.company--flat .company__photo-overlay {
+    background: rgba(15, 10, 6, 0.9) !important;
+}
+.company__photo-gradient {
+    position: absolute;
+    inset: 0;
+    background: transparent;
+    z-index: 2;
+    pointer-events: none;
+}
+.company--photo .container {
+    position: relative;
+    z-index: 3;
+}
+
+/* Flat — хедер */
+.company__header {
+    text-align: center !important;
+    margin-bottom: clamp(64px, 8vw, 100px) !important;
+}
+.company--flat .company__header {
+    margin-bottom: clamp(72px, 9vw, 120px) !important;
+}
+.company__label {
+    display: inline-block;
+    margin-bottom: 20px;
+    letter-spacing: 3px !important;
+}
+.company--flat .company__label {
+    padding: 8px 20px;
+    background: rgba(255, 127, 80, 0.12);
+    border: 1px solid rgba(255, 127, 80, 0.35);
+    border-radius: 4px;
+    margin-bottom: 24px;
+}
+.company__title {
+    font-size: clamp(40px, 5.5vw, 72px) !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1.1 !important;
+}
+.company--flat .company__title .accent-text {
+    color: #FF7F50 !important;
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: #FF7F50 !important;
+}
+.company__header-line {
+    width: 60px;
+    height: 2px;
+    background: #FF7F50;
+    border-radius: 2px;
+    margin: 28px auto 0;
+    opacity: 0.9;
+}
+.company--flat .company__header-line {
+    width: 80px;
+    height: 3px;
+    background: #FF7F50;
+    margin: 32px auto 0;
+}
+
+/* Flat — контент картка */
+.company--flat .company__content {
+    padding: clamp(44px, 5.5vw, 72px);
+    background: rgba(28, 20, 14, 0.65);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 127, 80, 0.15);
+    border-left: 4px solid #FF7F50;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+
+/* Flat — статистики */
+.company--flat .company__stats {
+    display: flex;
+    justify-content: center;
+    gap: clamp(24px, 4vw, 48px);
+    margin-bottom: 44px;
+    padding: clamp(28px, 3.5vw, 40px) clamp(24px, 3vw, 36px);
+    background: rgba(38, 26, 18, 0.5);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 127, 80, 0.12);
+}
+.company--flat .company__stat {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    margin: 0;
+    box-shadow: none;
+}
+.company--flat .company__stat-num {
+    font-size: clamp(36px, 4.5vw, 56px);
+    font-weight: 700;
+    font-family: 'Cormorant Garamond', serif;
+    color: #FF7F50;
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: #FF7F50 !important;
+    filter: none;
+}
+.company--flat .company__stat-label {
+    font-size: 11px;
+    color: rgba(255, 248, 220, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+.company--flat .company__stat:hover {
+    transform: scale(1.03);
+}
+
+/* Flat — опис */
+.company--flat .company__description {
+    border-left: 4px solid #FF7F50;
+    padding-left: 28px;
+    border-left-color: rgba(255, 127, 80, 0.4);
+}
+.company--flat .company__description:first-child::first-letter {
+    color: #FF7F50 !important;
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: #FF7F50 !important;
+}
+
+/* Flat — gift блок */
+.company--flat .company__gift {
+    width: 100% !important;
+    margin-left: 0 !important;
+    background: rgba(42, 28, 18, 0.9) !important;
+    border: 1px solid rgba(255, 127, 80, 0.2) !important;
+    border-left: 4px solid #FF7F50 !important;
+    border-radius: 16px;
+    padding: clamp(32px, 4vw, 48px) clamp(28px, 3.5vw, 44px) !important;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3) !important;
+}
+.company--flat .company__gift::before {
+    content: 'БОНУС';
+    position: absolute;
+    top: -1px;
+    right: 24px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #FFF8DC;
+    background: #FF7F50;
+    padding: 6px 14px;
+    border-radius: 0 0 8px 8px;
+}
+.company--flat .gift-icon {
+    background: #FF7F50 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 24px rgba(255, 127, 80, 0.3) !important;
+}
+.company--flat .gift-content h4 {
+    color: #FF7F50 !important;
+}
+
+/* Flat — відео */
+.company--flat .company__video-wrapper {
+    border: 1px solid rgba(255, 127, 80, 0.2) !important;
+    border-left: 4px solid #FF7F50 !important;
+    border-radius: 20px !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4) !important;
+}
+.company--flat .company__video::before {
+    display: none;
+}
+.company--flat .video-placeholder {
+    background: #FF7F50 !important;
+    box-shadow: none !important;
+}
+
+/* ===== EDITORIAL (legacy) ===== */
+.company--editorial .company__content--frame {
+    position: relative;
+    padding: clamp(40px, 5vw, 64px);
+    background: linear-gradient(165deg, 
+        rgba(28, 20, 14, 0.6) 0%, 
+        rgba(22, 16, 11, 0.75) 50%,
+        rgba(26, 18, 12, 0.65) 100%);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-radius: 0 32px 32px 0;
+    border: 1px solid rgba(255, 127, 80, 0.12);
+    border-left: 4px solid #FF7F50;
+    box-shadow: 
+        0 24px 80px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    overflow: visible;
+}
+.company--editorial .company__content--frame::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 120px;
+    height: 4px;
+    background: linear-gradient(90deg, #FF7F50, transparent);
+    border-radius: 0 0 4px 0;
+}
+.company--editorial .company__content--frame::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #FF8C42, transparent);
+    border-radius: 0 4px 0 0;
+}
+
+/* Преміальні статистики — горизонтальний розривний банер */
+.company__stats {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 40px;
+}
+.company--editorial .company__stats {
+    margin: 0 0 48px 0;
+    padding: clamp(32px, 4vw, 48px) clamp(24px, 3vw, 40px);
+    background: linear-gradient(135deg, 
+        rgba(255, 127, 80, 0.08) 0%, 
+        transparent 40%,
+        rgba(255, 140, 66, 0.05) 100%);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 127, 80, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+.company--editorial .company__stats::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #FF7F50, #FF8C42, transparent);
+    opacity: 0.6;
+}
+.company__stat {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: clamp(28px, 3.5vw, 44px) clamp(20px, 2.5vw, 36px);
+    background: linear-gradient(165deg, 
+        rgba(38, 26, 18, 0.55) 0%, 
+        rgba(30, 20, 14, 0.7) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 127, 80, 0.12);
+    border-radius: 16px;
+    margin: 0 6px;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.company--editorial .company__stat {
+    background: transparent;
+    backdrop-filter: none;
+    border: none;
+    margin: 0;
+    padding: 0 clamp(16px, 2vw, 28px);
+    box-shadow: none;
+}
+.company__stat:first-child {
+    margin-left: 0;
+}
+.company__stat:last-child {
+    margin-right: 0;
+}
+.company__stat:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 127, 80, 0.25);
+    box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.35),
+        0 0 40px rgba(255, 127, 80, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.company--editorial .company__stat:hover {
+    transform: scale(1.05);
+    border: none;
+    box-shadow: none;
+}
+.company__stat-num {
+    font-size: clamp(32px, 4.5vw, 56px);
+    font-weight: 700;
+    font-family: 'Cormorant Garamond', serif;
+    background: linear-gradient(135deg, #FFC4A0 0%, #FF7F50 50%, #FFA07A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 0 24px rgba(255, 127, 80, 0.25));
+    line-height: 1;
+}
+.company--editorial .company__stat-num {
+    filter: drop-shadow(0 0 32px rgba(255, 127, 80, 0.35));
+}
+.company__stat-label {
+    font-size: 11px;
+    color: rgba(255, 248, 220, 0.75);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 500;
+}
+.company--editorial .company__stat-label {
+    color: rgba(255, 248, 220, 0.85);
+    letter-spacing: 2.5px;
+}
+.company__stat-divider {
+    width: 1px;
+    align-self: stretch;
+    background: linear-gradient(180deg, transparent, rgba(255, 127, 80, 0.2), transparent);
+    flex-shrink: 0;
+}
+.company--editorial .company__stat-divider {
+    background: linear-gradient(180deg, transparent, rgba(255, 127, 80, 0.35), transparent);
+    width: 2px;
+}
+
+/* Преміальний gift-блок — розривна стрічка */
+.company__gift {
+    background: linear-gradient(165deg, 
+        rgba(42, 28, 18, 0.9) 0%, 
+        rgba(35, 24, 16, 0.95) 100%) !important;
+    border: 1px solid rgba(255, 127, 80, 0.18) !important;
+    box-shadow: 
+        0 24px 64px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(255, 127, 80, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    border-radius: 24px !important;
+    padding: clamp(36px, 4.5vw, 56px) clamp(32px, 4vw, 52px) !important;
+}
+.company--editorial .company__gift {
+    position: relative !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    border-radius: 0 20px 20px 0 !important;
+    border-left: 4px solid #FF7F50 !important;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(255, 127, 80, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+.company--editorial .company__gift::before {
+    content: 'БОНУС';
+    position: absolute;
+    top: -1px;
+    right: 24px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: rgba(255, 248, 220, 0.9);
+    background: linear-gradient(135deg, #FF7F50, #FF8C42);
+    padding: 6px 14px;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 4px 12px rgba(255, 127, 80, 0.3);
+}
+.company__gift:hover {
+    box-shadow: 
+        0 32px 80px rgba(0, 0, 0, 0.5),
+        0 0 60px rgba(255, 127, 80, 0.12),
+        0 0 0 1px rgba(255, 127, 80, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+.company--editorial .company__gift:hover {
+    box-shadow: 
+        0 28px 70px rgba(0, 0, 0, 0.5),
+        0 0 50px rgba(255, 127, 80, 0.15),
+        0 0 0 1px rgba(255, 127, 80, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+.gift-icon {
+    width: 88px !important;
+    height: 88px !important;
+    border-radius: 24px !important;
+    background: linear-gradient(145deg, #FF7F50 0%, #FF8C42 40%, #E55A2B 100%) !important;
+    box-shadow: 
+        0 12px 40px rgba(255, 127, 80, 0.4),
+        inset 0 2px 0 rgba(255, 255, 255, 0.2) !important;
+}
+.company--editorial .gift-icon {
+    border-radius: 16px !important;
+    box-shadow: 
+        0 8px 32px rgba(255, 127, 80, 0.45),
+        inset 0 2px 0 rgba(255, 255, 255, 0.25) !important;
+}
+.gift-content h4 {
+    font-size: clamp(24px, 2.5vw, 32px) !important;
+    letter-spacing: -0.01em !important;
+}
+
+/* Преміальне відео — кути з акцентом */
+.company__video-wrapper {
+    border: 1px solid rgba(255, 248, 220, 0.06) !important;
+    border-radius: 24px !important;
+    overflow: hidden !important;
+    box-shadow: 
+        0 28px 80px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 127, 80, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.03) !important;
+}
+.company--editorial .company__video-wrapper {
+    border-radius: 20px 0 20px 20px !important;
+    border: 1px solid rgba(255, 127, 80, 0.15) !important;
+    border-top: 3px solid #FF7F50 !important;
+    box-shadow: 
+        0 24px 70px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 127, 80, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+}
+.company--editorial .company__video::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50px;
+    height: 50px;
+    border-top: 3px solid rgba(255, 127, 80, 0.6);
+    border-right: 3px solid rgba(255, 127, 80, 0.6);
+    border-radius: 0 16px 0 0;
+    pointer-events: none;
+    z-index: 2;
+}
+.company__video-wrapper:hover {
+    box-shadow: 
+        0 36px 100px rgba(0, 0, 0, 0.55),
+        0 0 80px rgba(255, 127, 80, 0.15),
+        0 0 0 1px rgba(255, 127, 80, 0.2) !important;
+}
+.company--editorial .company__video-wrapper:hover {
+    box-shadow: 
+        0 32px 90px rgba(0, 0, 0, 0.55),
+        0 0 60px rgba(255, 127, 80, 0.2),
+        0 0 0 1px rgba(255, 127, 80, 0.25) !important;
+}
+.video-placeholder {
+    background: linear-gradient(145deg, #FF7F50 0%, #FF8C42 35%, #E55A2B 100%) !important;
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.25) !important;
+}
+.video-placeholder i {
+    font-size: clamp(72px, 10vw, 110px) !important;
+    opacity: 0.9 !important;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.2)) !important;
+}
+.video-placeholder p {
+    font-size: clamp(20px, 2.5vw, 28px) !important;
+}
+.video-placeholder span {
+    font-size: clamp(12px, 1.2vw, 15px) !important;
+}
+
+/* Editorial — опис з акцентною лінією */
+.company--editorial .company__description {
+    border-left-width: 4px !important;
+    border-left-color: rgba(255, 127, 80, 0.35) !important;
+    padding-left: 32px !important;
+}
+
+@media (max-width: 768px) {
+    .company__stats {
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 32px;
+    }
+    .company--flat .company__stats {
+        flex-direction: column;
+        gap: 16px;
+        padding: 24px 20px;
+    }
+    .company--flat .company__content {
+        padding: 28px 20px;
+    }
+    .company--editorial .company__content--frame {
+        padding: 28px 20px !important;
+        border-radius: 16px !important;
+        border-left-width: 3px !important;
+    }
+    .company--editorial .company__content--frame::before,
+    .company--editorial .company__content--frame::after {
+        display: none;
+    }
+    .company--editorial .company__stats {
+        padding: 24px 16px !important;
+        margin-bottom: 32px !important;
+    }
+    .company__stat {
+        margin: 0 !important;
+        padding: 24px 20px;
+    }
+    .company--editorial .company__stat {
+        padding: 16px 0 !important;
+    }
+    .company__stat-divider {
+        width: 60%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 127, 80, 0.2), transparent);
+    }
+    .company--editorial .company__stat-divider {
+        width: 50%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, rgba(255, 127, 80, 0.3), transparent);
+    }
+    .company__stat-num {
+        font-size: 36px;
+    }
+    .company--editorial .company__gift {
+        border-radius: 16px !important;
+    }
+    .company--editorial .company__gift::before {
+        right: 16px;
+        font-size: 9px;
+        padding: 5px 10px;
+    }
+    .company--editorial .company__video-wrapper {
+        border-radius: 16px !important;
+    }
+}
+
+/* ========== LUXURY PREMIUM — дизайн що вражає ========== */
+@keyframes luxuryGlow {
+    0%, 100% { box-shadow: 0 0 60px rgba(255, 127, 80, 0.12), 0 0 30px rgba(255, 140, 66, 0.08); }
+    50% { box-shadow: 0 0 90px rgba(255, 127, 80, 0.2), 0 0 50px rgba(255, 140, 66, 0.12); }
+}
+/* Фон — посилений глибокий градієнт */
+.company--luxury .company__photo-overlay {
+    background: linear-gradient(180deg, 
+        rgba(5, 3, 2, 0.94) 0%, 
+        rgba(18, 12, 8, 0.9) 30%, 
+        rgba(25, 17, 10, 0.92) 60%,
+        rgba(12, 8, 5, 0.96) 100%) !important;
+}
+.company--luxury .company__photo-gradient {
+    background: 
+        radial-gradient(ellipse 120% 70% at 50% 0%, rgba(255, 127, 80, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse 80% 60% at 20% 100%, rgba(255, 140, 66, 0.08) 0%, transparent 45%),
+        radial-gradient(ellipse 70% 50% at 90% 80%, rgba(255, 127, 80, 0.06) 0%, transparent 50%) !important;
+}
+
+/* Хедер — драматична типографіка */
+.company--luxury .company__header {
+    margin-bottom: clamp(80px, 10vw, 140px) !important;
+}
+.company--luxury .company__label {
+    font-size: 11px !important;
+    letter-spacing: 4px !important;
+    padding: 10px 24px !important;
+    border: 1px solid rgba(255, 127, 80, 0.4) !important;
+    background: linear-gradient(135deg, rgba(255, 127, 80, 0.15), rgba(255, 140, 66, 0.08)) !important;
+    border-radius: 4px !important;
+    margin-bottom: 28px !important;
+}
+.company--luxury .company__title {
+    font-size: clamp(44px, 6.5vw, 88px) !important;
+    letter-spacing: -0.03em !important;
+    line-height: 1.05 !important;
+    text-shadow: 
+        0 2px 20px rgba(0, 0, 0, 0.4),
+        0 0 60px rgba(255, 127, 80, 0.15) !important;
+}
+.company--luxury .company__title .accent-text {
+    background: linear-gradient(135deg, #FFE4B5 0%, #FF7F50 25%, #FFD700 50%, #FF8C42 75%, #FFA07A 100%) !important;
+    background-size: 200% auto !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    filter: drop-shadow(0 0 30px rgba(255, 127, 80, 0.35)) !important;
+}
+.company--luxury .company__header-decor {
+    margin-top: 40px !important;
+    gap: 16px !important;
+}
+.company--luxury .company__header-line {
+    width: 80px !important;
+    height: 3px !important;
+    background: linear-gradient(90deg, transparent, #FF7F50, #FFD700, #FF8C42, transparent) !important;
+    opacity: 0.95 !important;
+}
+.company--luxury .company__header-dot {
+    width: 8px !important;
+    height: 8px !important;
+    box-shadow: 
+        0 0 20px rgba(255, 127, 80, 0.8),
+        0 0 40px rgba(255, 140, 66, 0.4),
+        inset 0 0 8px rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Рамка — преміальне скло з анімованим свіченням */
+.company--luxury.company--editorial .company__content--frame {
+    padding: clamp(48px, 6vw, 80px) !important;
+    background: linear-gradient(165deg, 
+        rgba(24, 18, 12, 0.75) 0%, 
+        rgba(20, 14, 10, 0.82) 40%,
+        rgba(22, 16, 11, 0.78) 100%) !important;
+    backdrop-filter: blur(32px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(32px) saturate(140%) !important;
+    border-radius: 0 40px 40px 0 !important;
+    border-left: 5px solid #FF7F50 !important;
+    box-shadow: 
+        0 32px 100px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 127, 80, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        -5px 0 30px -3px rgba(255, 127, 80, 0.2),
+        var(--luxury-glow) !important;
+    animation: luxuryGlow 5s ease-in-out infinite !important;
+}
+.company--luxury.company--editorial .company__content--frame::before {
+    width: 160px !important;
+    height: 5px !important;
+    background: linear-gradient(90deg, #FF7F50, #FFD700, transparent) !important;
+}
+.company--luxury.company--editorial .company__content--frame::after {
+    width: 100px !important;
+    height: 5px !important;
+    background: linear-gradient(90deg, #FF8C42, #FFD700, transparent) !important;
+}
+
+/* Статистики — золоті акценти */
+.company--luxury.company--editorial .company__stats {
+    padding: clamp(40px, 5vw, 60px) clamp(32px, 4vw, 56px) !important;
+    margin-bottom: 56px !important;
+    background: linear-gradient(135deg, 
+        rgba(255, 127, 80, 0.06) 0%, 
+        transparent 35%,
+        rgba(255, 215, 0, 0.04) 70%,
+        rgba(255, 140, 66, 0.06) 100%) !important;
+    border: 1px solid rgba(255, 127, 80, 0.2) !important;
+    box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.04),
+        0 0 60px rgba(255, 127, 80, 0.06) !important;
+}
+.company--luxury.company--editorial .company__stats::before {
+    height: 3px !important;
+    background: linear-gradient(90deg, transparent, #FF7F50, #FFD700, #FF8C42, transparent) !important;
+    opacity: 0.8 !important;
+}
+.company--luxury .company__stat-num {
+    font-size: clamp(36px, 5vw, 64px) !important;
+    background: linear-gradient(135deg, #FFE4B5 0%, #FFD700 25%, #FF7F50 50%, #FFA07A 75%, #FFD700 100%) !important;
+    background-size: 200% auto !important;
+    filter: drop-shadow(0 0 40px rgba(255, 127, 80, 0.4)) !important;
+}
+.company--luxury .company__stat:hover {
+    transform: scale(1.08) !important;
+}
+
+/* Gift — преміальна стрічка */
+.company--luxury.company--editorial .company__gift {
+    border-left: 5px solid #FF8C42 !important;
+    padding: clamp(40px, 5vw, 64px) clamp(36px, 4.5vw, 60px) !important;
+    box-shadow: 
+        0 28px 80px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 127, 80, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 0 50px rgba(255, 127, 80, 0.08) !important;
+}
+.company--luxury.company--editorial .company__gift:hover {
+    box-shadow: 
+        0 36px 100px rgba(0, 0, 0, 0.55),
+        0 0 80px rgba(255, 127, 80, 0.18),
+        0 0 0 1px rgba(255, 127, 80, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+.company--luxury.company--editorial .company__gift::before {
+    background: linear-gradient(135deg, #FF7F50, #FFD700, #FF8C42) !important;
+    padding: 8px 18px !important;
+    font-size: 11px !important;
+    letter-spacing: 4px !important;
+    box-shadow: 
+        0 4px 20px rgba(255, 127, 80, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+.company--luxury .gift-icon {
+    background: linear-gradient(145deg, #FF7F50 0%, #FFD700 30%, #FF8C42 70%, #E55A2B 100%) !important;
+    box-shadow: 
+        0 12px 40px rgba(255, 127, 80, 0.5),
+        inset 0 2px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+/* Відео — кінотеатральна рамка */
+.company--luxury.company--editorial .company__video-wrapper {
+    border-top: 4px solid #FF7F50 !important;
+    box-shadow: 
+        0 32px 100px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(255, 127, 80, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 0 60px rgba(255, 127, 80, 0.1) !important;
+}
+.company--luxury.company--editorial .company__video-wrapper:hover {
+    box-shadow: 
+        0 40px 120px rgba(0, 0, 0, 0.6),
+        0 0 100px rgba(255, 127, 80, 0.25),
+        0 0 0 1px rgba(255, 127, 80, 0.35),
+        var(--luxury-glow-strong) !important;
+}
+.company--luxury.company--editorial .company__video::before {
+    border-top-color: rgba(255, 215, 0, 0.6) !important;
+    border-right-color: rgba(255, 215, 0, 0.6) !important;
+    width: 60px !important;
+    height: 60px !important;
+}
+.company--luxury .video-placeholder {
+    background: linear-gradient(145deg, #FF7F50 0%, #FFD700 20%, #FF8C42 50%, #E55A2B 100%) !important;
+    background-size: 200% 200% !important;
+    box-shadow: 
+        inset 0 2px 0 rgba(255, 255, 255, 0.3),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.2) !important;
+}
+.company--luxury .video-placeholder i {
+    font-size: clamp(80px, 12vw, 130px) !important;
+    filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.3)) drop-shadow(0 0 30px rgba(255, 255, 255, 0.2)) !important;
+}
+
+/* Опис — елегантна лінія */
+.company--luxury.company--editorial .company__description {
+    border-left-width: 5px !important;
+    border-left-color: rgba(255, 127, 80, 0.4) !important;
+    padding-left: 36px !important;
+}
+.company--luxury .company__description:first-child::first-letter {
+    background: linear-gradient(135deg, #FFE4B5, #FFD700, #FF7F50) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+/* Luxury mobile */
+@media (max-width: 768px) {
+    .company--luxury .company__header {
+        margin-bottom: 56px !important;
+    }
+    .company--luxury .company__title {
+        font-size: clamp(36px, 9vw, 48px) !important;
+    }
+    .company--luxury.company--editorial .company__content--frame {
+        padding: 32px 24px !important;
+    }
+    .company--luxury .company__stat-num {
+        font-size: 40px !important;
+    }
+}
